@@ -1,0 +1,17 @@
+//! Core types, canonicalization, trust cryptography, and configuration contracts for Quietframe.
+
+pub mod config;
+pub mod crypto;
+pub mod error;
+pub mod idna;
+pub mod psl;
+pub mod types;
+pub mod url;
+
+pub use config::{PolicyConfigV1, POLICY_CONFIG_VERSION};
+pub use error::{ErrorCode, QfError, QfResult, Recoverability};
+pub use types::{
+    BreakageClass, DecisionTrace, ExpectedSideEffect, OverrideScope, PolicyCategory,
+    PrecedenceTier, RequestContext, ResourceType, ResourceTypeMask, RuleAction, SafeUndoRecipe,
+    TargetPlatform, TelemetryCounters,
+};
