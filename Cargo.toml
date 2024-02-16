@@ -3,15 +3,6 @@ resolver = "2"
 members = [
     "crates/qf-core",
     "crates/qf-dialect",
-    "crates/qf-lists",
-    "crates/qf-compiler",
-    "crates/qf-reference",
-    "crates/qf-adapters",
-    "crates/qf-dns",
-    "crates/qf-reputation",
-    "crates/qf-lab",
-    "crates/qf-verify",
-    "crates/qf-cli",
 ]
 
 [workspace.package]
