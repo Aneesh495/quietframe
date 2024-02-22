@@ -1,0 +1,11 @@
+//! Versioned filter list ingestion, cryptographic verification, diffing, atomic storage, and LKG rollback.
+
+pub mod builtin;
+pub mod diff;
+pub mod manifest;
+pub mod store;
+
+pub use builtin::{builtin_trust_anchor, default_builtin_lists, BuiltinListBundle};
+pub use diff::{compute_list_diff, ListDiff};
+pub use manifest::{ListManifestV1, SignedListPackage, TrustAnchor};
+pub use store::{ListStore, RevisionRecord, StoreHealth, UpdateFailureKind, UpdateOutcome};
