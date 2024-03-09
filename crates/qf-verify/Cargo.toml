@@ -1,0 +1,20 @@
+[package]
+name = "qf-verify"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+qf-core = { path = "../qf-core" }
+qf-dialect = { path = "../qf-dialect" }
+qf-lists = { path = "../qf-lists" }
+qf-compiler = { path = "../qf-compiler" }
+qf-reference = { path = "../qf-reference" }
+qf-adapters = { path = "../qf-adapters" }
+qf-dns = { path = "../qf-dns" }
+qf-reputation = { path = "../qf-reputation" }
+qf-lab = { path = "../qf-lab" }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true

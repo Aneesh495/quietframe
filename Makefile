@@ -1,5 +1,6 @@
 SHELL := /bin/zsh
 CARGO := cargo
+CARGO_FLAGS ?= --offline -j 1
 BIN := target/release/quietframe
 TSC := $(shell command -v tsc 2>/dev/null || echo /Users/aneeshkrishna/.local/share/dev-toolkit/npm/bin/tsc)
 NODE := node
@@ -24,12 +25,12 @@ doctor: build
 	@$(BIN) doctor
 
 build:
-	@$(CARGO) build --workspace --release
+	@$(CARGO) build --workspace --release $(CARGO_FLAGS)
 	@if [ -f web/tsconfig.json ]; then "$(TSC)" -p web/tsconfig.json; fi
 	@if [ -f extensions/shared/tsconfig.json ]; then "$(TSC)" -p extensions/shared/tsconfig.json; fi
 
 test:
-	@$(CARGO) test --workspace
+	@$(CARGO) test --workspace $(CARGO_FLAGS)
 
 demo: build
 	@echo "Starting Quietframe Lab and Policy Console on http://127.0.0.1:8790 ..."
