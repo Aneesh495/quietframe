@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Quietframe Blocker",
+  "version": "0.1.0",
+  "description": "Cross-platform ad and tracker blocker powered by Quietframe portable policy compiler.",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "tabs",
+    "alarms",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Quietframe"
+  },
+  "options_page": "options.html",
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_main",
+        "enabled": true,
+        "path": "rulesets/ruleset_main.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["cosmetic_content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
