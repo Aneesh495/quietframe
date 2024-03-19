@@ -1,0 +1,50 @@
+name: Quietframe CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-and-ts:
+    name: Build, Test, Verify & Negative Controls (${{ matrix.os }})
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Rust workspace unit and differential tests
+        run: cargo test --workspace --locked
+
+      - name: Compile TypeScript Web Console and Extensions
+        run: |
+          npx --yes -p typescript tsc -p web/tsconfig.json
+          npx --yes -p typescript tsc -p extensions/shared/tsconfig.json
+          cp extensions/shared/dist/cosmetic_content.js extensions/chromium/cosmetic_content.js
+          cp extensions/shared/dist/ui_shared.js extensions/chromium/ui_shared.js
+          cp extensions/shared/*.html extensions/chromium/
+          cp extensions/shared/dist/cosmetic_content.js extensions/firefox/cosmetic_content.js
+          cp extensions/shared/dist/ui_shared.js extensions/firefox/ui_shared.js
+          cp extensions/shared/*.html extensions/firefox/
+
+      - name: Run acceptance, verify, negative controls, and packaging
+        run: |
+          cargo build --workspace --release --locked
+          ./target/release/quietframe doctor
+          ./target/release/quietframe package --out-dir dist_pkg
+          ./target/release/quietframe acceptance --out-dir evidence/acceptance_bundle
+          ./target/release/quietframe verify --bundle evidence/acceptance_bundle --out evidence/verification_report.json
+          ./target/release/quietframe neg-controls --bundle evidence/acceptance_bundle --out evidence/neg_controls_report.json
+          ./target/release/quietframe demo-shared-video --out-dir evidence/shared_video_demo
+          python3 scripts/lint_docs.py
