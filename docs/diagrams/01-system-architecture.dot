@@ -1,0 +1,32 @@
+digraph G {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#0f172a", fontcolor="#f8fafc", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b", fontname="Helvetica", fontsize=10];
+
+  core [label="qf-core\nURL, IDNA/Punycode, PSL, Crypto, ConfigV1"];
+  dialect [label="qf-dialect\nLexer, AST, CSS Validator, Serializer"];
+  lists [label="qf-lists\nEd25519 Manifests, Diff, Atomic LKG Store"];
+  compiler [label="qf-compiler\nDomain Trie, AC Prefilter, Bounded NFA, QFIR0001"];
+  reference [label="qf-reference\nIndependent Interpreter, 500k Generator, Baseline"];
+  adapters [label="qf-adapters\nChromium DNR, Firefox WebExt, Safari CB, Packager"];
+  dns [label="qf-dns\nRFC 1035 UDP/TCP Server, TTL/Skew Cache"];
+  rep [label="qf-reputation\nInert Feed, Privacy Redactor, Decision Tree"];
+  lab [label="qf-lab\nSynthetic Fixtures, Shared Video, Breakage Replay"];
+  verify [label="qf-verify\nG01-G06 Gates, Benchmark, 6 Negative Controls"];
+  cli [label="qf-cli\nUnified Operator CLI and HTTP/DNS Entry Points"];
+
+  core -> dialect -> lists -> compiler;
+  core -> reference;
+  dialect -> reference;
+  compiler -> adapters;
+  compiler -> dns;
+  core -> rep;
+  compiler -> lab;
+  dns -> lab;
+  rep -> lab;
+  adapters -> lab;
+  lab -> verify;
+  reference -> verify;
+  verify -> cli;
+  lab -> cli;
+}

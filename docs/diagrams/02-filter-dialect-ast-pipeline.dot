@@ -1,0 +1,24 @@
+digraph G {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#1e293b", fontcolor="#f8fafc", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#94a3b8", fontname="Helvetica", fontsize=10];
+
+  raw [label="Raw Filter Line"];
+  lex [label="lexer::classify_line\n(Metadata / Hosts / Cosmetic / Network)"];
+  net [label="Network Parser\n||domain^, |prefix, suffix|, /regex/, $mods"];
+  cos [label="Cosmetic Parser\n##, #@#, #?#, ##+js"];
+  css [label="css::validate_cosmetic_selector\n(Standard CSS only, balanced delimiters)"];
+  unsup [label="UnsupportedDiagnostic\n(removeparam, redirect, +js, :has-text)"];
+  ast [label="Typed AST\nNetworkRuleAst / CosmeticRuleAst / HostsRuleAst"];
+
+  raw -> lex;
+  lex -> net [label="Network"];
+  lex -> cos [label="Cosmetic"];
+  lex -> ast [label="Hosts / Meta"];
+  cos -> css [label="## / #@#" ];
+  cos -> unsup [label="#?# / #$# / +js"];
+  css -> ast [label="StandardCss"];
+  css -> unsup [label="Procedural / Injection"];
+  net -> ast [label="Supported Modifiers"];
+  net -> unsup [label="Rewrite Modifiers"];
+}

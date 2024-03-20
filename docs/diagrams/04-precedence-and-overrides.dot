@@ -1,0 +1,17 @@
+digraph G {
+  rankdir=BT;
+  node [shape=box, style="rounded,filled", fillcolor="#1e293b", fontcolor="#f8fafc", color="#fbbf24", fontname="Helvetica"];
+  edge [color="#94a3b8", fontname="Helvetica", fontsize=10];
+
+  t0 [label="Tier 0: DefaultAllow (Unchanged)"];
+  t1 [label="Tier 10: StandardBlock"];
+  t2 [label="Tier 20: StandardException (@@)"];
+  t3 [label="Tier 30: ImportantBlock ($important)"];
+  t4 [label="Tier 40: ImportantException (@@...$important)"];
+  t5 [label="Tier 50: CategoryToggle Override"];
+  t6 [label="Tier 60: PersistentSiteOverride"];
+  t7 [label="Tier 70: TemporarySiteOverride (TTL)"];
+  t8 [label="Tier 80: Opt-In Protective Warning"];
+
+  t0 -> t1 -> t2 -> t3 -> t4 -> t5 -> t6 -> t7 -> t8;
+}

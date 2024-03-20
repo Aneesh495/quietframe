@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#0f172a", fontcolor="#f8fafc", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b", fontname="Helvetica", fontsize=10];
+
+  gen [label="Seeded 500k+ Pair Generator\n(IDNA, Frames, Quotas, Badfilter)"];
+  comp [label="qf-compiler\n(Trie + AC + Bounded NFA)"];
+  ref [label="qf-reference\n(Linear AST Spec Interpreter)"];
+  eq [label="G01 Equivalence Check\n0 Mismatches Required"];
+  ver [label="qf-verify Bundle Verifier\nSHA-256 + Independent Recomputation"];
+  nc [label="6 Semantic Negative Controls\nMutate Meaning + Recompute SHA-256"];
+
+  gen -> comp -> eq;
+  gen -> ref -> eq;
+  eq -> ver;
+  ref -> ver;
+  ver -> nc [label="Must Reject 6/6"];
+}

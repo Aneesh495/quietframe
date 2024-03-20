@@ -1,0 +1,17 @@
+digraph G {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#1e293b", fontcolor="#f8fafc", color="#f87171", fontname="Helvetica"];
+  edge [color="#94a3b8", fontname="Helvetica", fontsize=10];
+
+  host [label="Shared Host: shared-media.qf.test"];
+  dns [label="Local DNS Policy Service (RFC 1035)\nSees ONLY QNAME: shared-media.qf.test"];
+  dns_out [label="DNS Outcome: AllowHost + SharedHostLimitation\n(Cannot block /ads/ without breaking /media/)"];
+  browser [label="Browser Extension Adapter (DNR / webRequest)\nSees Full URL Path + ResourceType"];
+  b_ad [label="/shared-video/ads/preroll-ad.mp4\n-> BLOCKED (video_ads)"];
+  b_media [label="/shared-video/media/feature.mp4\n-> ALLOWED (compat exception)"];
+
+  host -> dns -> dns_out;
+  host -> browser;
+  browser -> b_ad;
+  browser -> b_media;
+}
