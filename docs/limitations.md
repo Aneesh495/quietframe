@@ -1,0 +1,8 @@
+# Known Limitations and Explicit Boundaries
+
+1. **Mixed First-Party Video Streams**: Server-stitched video streams sharing the exact same origin and indistinguishable media segment URLs as primary content cannot be filtered without stream manifest rewriting, which Quietframe explicitly excludes.
+2. **DNS Path Blindness**: Local DNS policy operates strictly on RFC 1035 hostnames. On shared hosts serving both media (`/media/feature.mp4`) and ads (`/ads/preroll-ad.mp4`), DNS cannot separate ad paths from content paths; browser-level adapters handle path-scoped rules.
+3. **Rewrite-Free Cosmetic Scope**: Procedural pseudo-selectors (`:has-text()`, `:xpath()`) and scriptlets (`+js(...)`) are excluded at parse time with explicit diagnostics. Pages relying solely on text-matched wrappers require standard CSS attributes or remain unhidden.
+4. **Opaque Native Apps**: Browser extensions cannot inspect traffic outside browser contexts; local DNS covers only resolvable hostnames for participating resolvers and cannot filter hardcoded IP connections.
+5. **Apple Safari Runtime Verification**: Without `Xcode.app` (`safari-web-extension-converter`), Quietframe compiles and validates Safari Content Blocker JSON (`extensions/safari/content_blocker.json`) but cannot compile or sign a native `.appex` bundle or execute live Safari E2E on this host. Safari runtime execution is explicitly marked `unverified_host_environment` in `platform_media_matrix.json`.
+6. **Branded Chrome `--load-extension` Restriction**: Modern branded Google Chrome builds ignore `--load-extension` on the command line; Chromium E2E verification runs against Playwright's `Google Chrome for Testing` binary and distributed `.zip` package.
