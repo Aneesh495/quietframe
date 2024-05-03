@@ -1,9 +1,13 @@
 //! Local breakage laboratory, synthetic multi-class media fixtures,
 //! shared-host video+ad test site, reproducible breakage replay, and Axum control-plane server.
 
+pub mod a11y_audit;
+pub mod extended_api;
 pub mod fixtures;
+pub mod profile_runner;
 pub mod replay;
 pub mod server;
+pub mod synthetic_catalog;
 
 pub use fixtures::{
     animated_promo_gif, banner_static_svg, frame_creative_html, hero_photo_svg, lab_suite_html,
