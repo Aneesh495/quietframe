@@ -162,8 +162,8 @@ pub async fn start_lab_server(
         .route("/api/lab/replay", post(api_lab_replay))
         .route("/api/lab/hits", get(api_lab_hits))
         .route("/api/lab/hits/clear", post(api_lab_hits_clear))
-        .route("/api/matrix", get(api_matrix))
-        .with_state(Arc::clone(&state));
+        .route("/api/matrix", get(api_matrix));
+    let app = crate::extended_api::attach_extended_routes(app).with_state(Arc::clone(&state));
 
     tokio::spawn(async move {
         let _ = axum::serve(listener, app)
