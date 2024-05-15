@@ -6,6 +6,8 @@ pub mod confusables;
 pub mod crypto;
 pub mod error;
 pub mod idna;
+pub mod intl_tables;
+pub mod ip_cidr;
 pub mod metrics;
 pub mod psl;
 pub mod psl_extended;
