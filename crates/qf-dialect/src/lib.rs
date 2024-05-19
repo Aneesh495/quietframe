@@ -3,6 +3,7 @@
 pub mod abp_compat;
 pub mod ast;
 pub mod ast_diff;
+pub mod corpus_builder;
 pub mod css;
 pub mod lexer;
 pub mod linter;
