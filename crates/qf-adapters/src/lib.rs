@@ -1,6 +1,7 @@
 //! Platform policy adapters for Chromium MV3 declarativeNetRequest, Firefox WebExtensions,
 //! Apple Safari Content Blockers, explicit platform/media capability matrix, and extension packager.
 
+pub mod chrome_crx;
 pub mod chromium_dnr;
 pub mod chromium_splitter;
 pub mod firefox_ext;
@@ -8,6 +9,7 @@ pub mod firefox_manifest;
 pub mod matrix;
 pub mod packager;
 pub mod safari_cb;
+pub mod safari_project;
 pub mod safari_validator;
 
 pub use chromium_dnr::{translate_to_chromium_dnr, ChromiumDnrBundle, DnrRule};
