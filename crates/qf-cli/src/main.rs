@@ -1,4 +1,6 @@
 use clap::{Parser, Subcommand};
+mod commands_ext;
+mod output_fmt;
 use qf_adapters::{
     build_platform_media_matrix, package_directory_to_zip, translate_to_chromium_dnr,
     translate_to_firefox_bundle, translate_to_safari_cb, PackageManifest,
@@ -109,6 +111,52 @@ enum Commands {
     /// Compile rulesets into extension directories and build distributable archives.
     Package {
         #[arg(long, default_value = "dist_pkg")]
+        out_dir: PathBuf,
+    },
+    /// Lint a filter list file for broad wildcards, redundancy, and safety issues.
+    Lint {
+        #[arg(long)]
+        file: PathBuf,
+    },
+    /// Display compilation target budget plan and memory footprint breakdown.
+    Plan,
+    /// Export safe RPZ zone and hosts files (skipping shared-host and excepted domains).
+    RpzExport {
+        #[arg(long, default_value = "evidence/rpz")]
+        out_dir: PathBuf,
+    },
+    /// Audit synthetic lab fixtures for accessibility landmarks and cosmetic isolation.
+    A11yCheck,
+    /// Profile multi-site synthetic workloads with Welford and histogram telemetry.
+    ProfileLab,
+    /// Run concurrent policy reload and DNS availability soak check.
+    Soak,
+    /// Run DNS wire and QFIR/ListStore corruption fuzz checks.
+    Fuzz,
+    /// Simulate installing a temporary site override on a specific request.
+    WhatIf {
+        #[arg(long)]
+        url: String,
+        #[arg(long)]
+        initiator: Option<String>,
+        #[arg(long)]
+        allow_host: String,
+    },
+    /// Render verified Markdown results summary from an acceptance bundle.
+    RenderResults {
+        #[arg(long, default_value = "evidence/acceptance_bundle")]
+        bundle: PathBuf,
+        #[arg(long, default_value = "docs/results.md")]
+        out: PathBuf,
+    },
+    /// Export standalone HTML breakage and accessibility lab report.
+    HtmlReport {
+        #[arg(long, default_value = "evidence/lab_report.html")]
+        out: PathBuf,
+    },
+    /// Generate Safari Content Blocker Info.plist, Entitlements, and Swift template.
+    SafariScaffold {
+        #[arg(long, default_value = "extensions/safari/xcode_template")]
         out_dir: PathBuf,
     },
 }
@@ -288,6 +336,23 @@ async fn dispatch(cli: Cli) -> QfResult<()> {
             Ok(())
         }
         Commands::Package { out_dir } => package_extensions(&out_dir, &cfg, now),
+        Commands::Lint { file } => commands_ext::cmd_lint_file(&file),
+        Commands::Plan => commands_ext::cmd_plan(&cfg, now),
+        Commands::RpzExport { out_dir } => commands_ext::cmd_rpz_export(&out_dir, &cfg, now),
+        Commands::A11yCheck => commands_ext::cmd_a11y_check(&cfg, now),
+        Commands::ProfileLab => commands_ext::cmd_profile_lab(&cfg, now),
+        Commands::Soak => commands_ext::cmd_soak().await,
+        Commands::Fuzz => commands_ext::cmd_fuzz_checks(),
+        Commands::WhatIf {
+            url,
+            initiator,
+            allow_host,
+        } => commands_ext::cmd_what_if(&url, initiator.as_deref(), &allow_host, &cfg, now),
+        Commands::RenderResults { bundle, out } => commands_ext::cmd_render_results(&bundle, &out),
+        Commands::HtmlReport { out } => commands_ext::cmd_export_html_report(&out, &cfg, now),
+        Commands::SafariScaffold { out_dir } => {
+            commands_ext::cmd_safari_scaffold(&out_dir, &cfg, now)
+        }
     }
 }
 
