@@ -1,8 +1,11 @@
 import { api } from "./api.js";
+import { renderA11yAndAuditPanel } from "./panels/a11y_and_audit.js";
 import { renderListsAndDns } from "./panels/lists_and_dns.js";
 import { renderPlatformMatrix } from "./panels/matrix_view.js";
 import { renderPolicyConsole } from "./panels/policy_console.js";
 import { renderLabAndReputation } from "./panels/reputation_and_lab.js";
+import { renderRuleDebuggerPanel } from "./panels/rule_debugger.js";
+import { renderTelemetryPanel } from "./panels/telemetry_charts.js";
 
 const errorBanner = document.getElementById("error-banner") as HTMLElement;
 const globalStatus = document.getElementById("global-status") as HTMLElement;
@@ -34,6 +37,15 @@ async function loadTab(tabId: string): Promise<void> {
     } else if (tabId === "lab-rep") {
       const el = document.getElementById("tab-lab-rep")!;
       await renderLabAndReputation(el, showError);
+    } else if (tabId === "telemetry") {
+      const el = document.getElementById("tab-telemetry")!;
+      await renderTelemetryPanel(el);
+    } else if (tabId === "debugger") {
+      const el = document.getElementById("tab-debugger")!;
+      await renderRuleDebuggerPanel(el, showError);
+    } else if (tabId === "a11y") {
+      const el = document.getElementById("tab-a11y")!;
+      await renderA11yAndAuditPanel(el);
     } else if (tabId === "matrix") {
       const el = document.getElementById("tab-matrix")!;
       await renderPlatformMatrix(el);
