@@ -3,6 +3,7 @@
 pub mod builtin;
 pub mod diff;
 pub mod manifest;
+pub mod merkle_bundle;
 pub mod patch;
 pub mod provenance;
 pub mod store;
