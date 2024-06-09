@@ -8,12 +8,14 @@ pub mod dfa_cache;
 pub mod domain_trie;
 pub mod evaluator;
 pub mod explainer;
+pub mod glushkov_nfa;
 pub mod ir;
 pub mod match_profiler;
 pub mod overrides;
 pub mod planner;
 pub mod regex_vm;
 pub mod serializer_ir;
+pub mod trie_compact;
 
 pub use compiler::{compile_lists, compile_parsed_rules, CompileInputList};
 pub use evaluator::{evaluate_cosmetic, evaluate_request, CosmeticEvaluation};
