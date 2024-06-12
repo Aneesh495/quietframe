@@ -3,11 +3,14 @@
 
 pub mod cache;
 pub mod doh;
+pub mod edns_codec;
 pub mod forwarder;
 pub mod packet;
 pub mod policy;
 pub mod rpz_export;
 pub mod server;
+pub mod wire_fuzz;
+pub mod zone_engine;
 
 pub use cache::{CacheStats, DnsCacheEntry, DnsPolicyCache};
 pub use packet::{
