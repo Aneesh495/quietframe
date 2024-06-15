@@ -2,6 +2,7 @@
 
 pub mod builtin;
 pub mod diff;
+pub mod feed_scheduler;
 pub mod manifest;
 pub mod merkle_bundle;
 pub mod patch;
