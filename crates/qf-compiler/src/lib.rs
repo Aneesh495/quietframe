@@ -5,6 +5,7 @@ pub mod ac_matcher;
 pub mod compiler;
 pub mod cosmetic_index;
 pub mod dfa_cache;
+pub mod dfa_minimizer;
 pub mod domain_trie;
 pub mod evaluator;
 pub mod explainer;
@@ -14,6 +15,7 @@ pub mod match_profiler;
 pub mod overrides;
 pub mod planner;
 pub mod regex_vm;
+pub mod rule_merger;
 pub mod serializer_ir;
 pub mod trie_compact;
 
