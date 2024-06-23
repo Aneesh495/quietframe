@@ -2,8 +2,11 @@
 //! query-private redaction, telemetry opt-out controls, and transparent local decision tree.
 
 pub mod audit_trail;
+pub mod bloom_filter;
 pub mod decision_tree;
 pub mod feed;
+pub mod heuristic_rules;
+pub mod homoglyph_db;
 pub mod privacy;
 pub mod redirect_graph;
 pub mod scorer;
