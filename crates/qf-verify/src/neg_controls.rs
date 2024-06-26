@@ -27,8 +27,8 @@ pub struct NegativeControlReport {
     pub outcomes: Vec<NegativeControlOutcome>,
 }
 
-/// Runs 6 semantic negative controls against a cloned acceptance bundle, recomputing
-/// ordinary SHA-256 hashes after each mutation and proving the verifier still rejects every one.
+/// Runs 10 semantic negative controls against a cloned acceptance bundle, recomputing
+/// ordinary SHA-256 hashes (where testing semantic checks) and proving the verifier rejects every one.
 pub fn run_semantic_negative_controls(bundle_dir: &Path) -> QfResult<NegativeControlReport> {
     let mut outcomes = Vec::new();
 
@@ -101,6 +101,55 @@ pub fn run_semantic_negative_controls(bundle_dir: &Path) -> QfResult<NegativeCon
             let mut g5: BenchmarkReport = read_j(dir, "g05_metrics_baseline.json")?;
             g5.quietframe_overall_false_block_rate = g5.baseline_overall_false_block_rate + 0.25;
             write_j_and_rehash(dir, "g05_metrics_baseline.json", &g5)
+        },
+    )?);
+
+    outcomes.push(run_one_control(
+        bundle_dir,
+        "NC07_reload_availability_drop",
+        "Mutate G05 service availability during reload below 100% and rehash",
+        |dir| {
+            let mut g5: BenchmarkReport = read_j(dir, "g05_metrics_baseline.json")?;
+            g5.service_availability_during_reload_pct = 94.5;
+            write_j_and_rehash(dir, "g05_metrics_baseline.json", &g5)
+        },
+    )?);
+
+    outcomes.push(run_one_control(
+        bundle_dir,
+        "NC08_allowlist_recovery_broken",
+        "Mutate breakage replay so allowlist_recovery marks preroll unrecovered or passed=false and rehash",
+        |dir| {
+            let mut r: BreakageReplayReport = read_j(dir, "lab_breakage_replay.json")?;
+            r.allowlist_recovery.passed = false;
+            r.passed = false;
+            write_j_and_rehash(dir, "lab_breakage_replay.json", &r)
+        },
+    )?);
+
+    outcomes.push(run_one_control(
+        bundle_dir,
+        "NC09_g01_nonzero_mismatches",
+        "Mutate G01 differential report to record 1 engine mismatch and rehash",
+        |dir| {
+            let mut g1: DifferentialReport = read_j(dir, "g01_differential.json")?;
+            g1.mismatches = 1;
+            write_j_and_rehash(dir, "g01_differential.json", &g1)
+        },
+    )?);
+
+    outcomes.push(run_one_control(
+        bundle_dir,
+        "NC10_tampered_payload_without_rehash",
+        "Modify G03 JSON without updating acceptance_manifest SHA-256 to prove hash integrity enforcement",
+        |dir| {
+            let mut d: G03DnsReport = read_j(dir, "g03_dns_report.json")?;
+            d.concurrent_queries_succeeded = d.concurrent_queries_succeeded.saturating_sub(1);
+            let bytes = serde_json::to_vec_pretty(&d)
+                .map_err(|e| QfError::atomic_io(format!("serialize NC10: {e}")))?;
+            fs::write(dir.join("g03_dns_report.json"), bytes)
+                .map_err(|e| QfError::atomic_io(format!("write NC10: {e}")))?;
+            Ok(())
         },
     )?);
 
@@ -208,8 +257,8 @@ mod tests {
         let ver = verify_acceptance_bundle(&dir).expect("verify");
         assert!(ver.all_passed);
         let nc = run_semantic_negative_controls(&dir).expect("neg controls");
-        assert_eq!(nc.total_controls, 6);
-        assert_eq!(nc.rejected_count, 6);
+        assert_eq!(nc.total_controls, 10);
+        assert_eq!(nc.rejected_count, 10);
         let _ = fs::remove_dir_all(&dir);
     }
 }

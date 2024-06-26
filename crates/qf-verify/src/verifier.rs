@@ -188,6 +188,19 @@ pub fn verify_acceptance_bundle(bundle_dir: &Path) -> QfResult<VerificationRepor
         detail: "cosmetic hides strictly report 0 network bytes saved".to_string(),
     });
 
+    // 8. Verify browser E2E captures if present in acceptance bundle
+    if bundle_dir.join("g02_browser_e2e.json").exists() {
+        let e2e = crate::e2e_ingest::verify_browser_e2e_evidence(bundle_dir)?;
+        invariants.push(InvariantCheckResult {
+            check_name: "g02_browser_e2e_enforcement".to_string(),
+            passed: e2e.all_verified_browsers_passed,
+            detail: format!(
+                "chromium={}, firefox={}, shared_video={}, safari={}",
+                e2e.chromium_passed, e2e.firefox_passed, e2e.shared_video_passed, e2e.safari_status
+            ),
+        });
+    }
+
     Ok(VerificationReport {
         schema_version: 1,
         bundle_dir: bundle_dir.display().to_string(),
