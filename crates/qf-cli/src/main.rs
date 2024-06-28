@@ -1,5 +1,6 @@
 use clap::{Parser, Subcommand};
 mod commands_ext;
+mod diagnostics_cmd;
 mod output_fmt;
 use qf_adapters::{
     build_platform_media_matrix, package_directory_to_zip, translate_to_chromium_dnr,
@@ -158,6 +159,22 @@ enum Commands {
     SafariScaffold {
         #[arg(long, default_value = "extensions/safari/xcode_template")]
         out_dir: PathBuf,
+    },
+    /// Generate and verify SHA-256 Merkle inclusion proofs across signed lists.
+    MerkleProve,
+    /// Run rule coalescing and Chromium MV3 DNR optimization report.
+    DnrOpt,
+    /// Evaluate synthetic VAST/VMAP video ad pod vs stitched stream boundary.
+    VastSim,
+    /// Export and audit a HAR 1.2 replay archive with query redaction.
+    HarExport {
+        #[arg(long, default_value = "evidence/lab_replay.har")]
+        out: PathBuf,
+    },
+    /// Run diagnostics suite (Bloom pre-screener, homoglyph DB, property laws, spec vectors, DFA minimizer).
+    DiagnosticsSuite {
+        #[arg(long, default_value = "malvertising-sim.qf.test")]
+        host: String,
     },
 }
 
@@ -353,6 +370,11 @@ async fn dispatch(cli: Cli) -> QfResult<()> {
         Commands::SafariScaffold { out_dir } => {
             commands_ext::cmd_safari_scaffold(&out_dir, &cfg, now)
         }
+        Commands::MerkleProve => diagnostics_cmd::cmd_merkle_prove(),
+        Commands::DnrOpt => diagnostics_cmd::cmd_dnr_optimize(&cfg, now),
+        Commands::VastSim => diagnostics_cmd::cmd_vast_sim(&cfg, now),
+        Commands::HarExport { out } => diagnostics_cmd::cmd_har_export(&out, &cfg, now),
+        Commands::DiagnosticsSuite { host } => diagnostics_cmd::cmd_diagnostics_suite(&host),
     }
 }
 
