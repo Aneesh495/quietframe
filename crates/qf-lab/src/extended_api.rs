@@ -1,6 +1,9 @@
 use crate::a11y_audit::audit_all_builtin_fixtures;
+use crate::har_recorder::build_har_from_replay;
 use crate::profile_runner::run_lab_traffic_profiler;
+use crate::replay::run_site_owner_breakage_replay;
 use crate::server::LabState;
+use crate::vmap_vast_sim::{build_synthetic_vast_pod, evaluate_vast_pod};
 use axum::extract::{Query, State};
 use axum::http::{header, HeaderValue, StatusCode};
 use axum::response::{IntoResponse, Response};
@@ -35,6 +38,8 @@ pub fn attach_extended_routes(router: Router<Arc<RwLock<LabState>>>) -> Router<A
         .route("/dns-query", get(api_dns_doh_json))
         .route("/api/lab/a11y", get(api_lab_a11y))
         .route("/api/lab/profile", get(api_lab_profile))
+        .route("/api/lab/har", get(api_lab_har))
+        .route("/api/lab/vast", get(api_lab_vast))
         .route("/api/reputation/score", post(api_reputation_score))
 }
 
@@ -214,6 +219,40 @@ async fn api_lab_profile(State(state): State<Arc<RwLock<LabState>>>) -> impl Int
     let g = state.read().unwrap();
     match run_lab_traffic_profiler(&g.policy, 10, now_unix()) {
         Ok(rep) => (StatusCode::OK, Json(serde_json::to_value(rep).unwrap())),
+        Err(e) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(serde_json::to_value(e).unwrap()),
+        ),
+    }
+}
+
+async fn api_lab_har(State(state): State<Arc<RwLock<LabState>>>) -> impl IntoResponse {
+    let g = state.read().unwrap();
+    match run_site_owner_breakage_replay(&g.policy, "http://127.0.0.1:8790", now_unix()) {
+        Ok(rep) => {
+            let har = build_har_from_replay(&rep, true);
+            (StatusCode::OK, Json(serde_json::to_value(har).unwrap()))
+        }
+        Err(e) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(serde_json::to_value(e).unwrap()),
+        ),
+    }
+}
+
+async fn api_lab_vast(State(state): State<Arc<RwLock<LabState>>>) -> impl IntoResponse {
+    let g = state.read().unwrap();
+    let pod = build_synthetic_vast_pod("https://shared-media.qf.test");
+    match evaluate_vast_pod(&pod, &g.policy, now_unix()) {
+        Ok(eval) => (
+            StatusCode::OK,
+            Json(serde_json::json!({
+                "pod_title": pod.pod_title,
+                "feature_video_url": pod.feature_video_url,
+                "eval": eval,
+                "vmap_xml_preview": pod.raw_vmap_xml,
+            })),
+        ),
         Err(e) => (
             StatusCode::INTERNAL_SERVER_ERROR,
             Json(serde_json::to_value(e).unwrap()),
