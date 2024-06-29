@@ -1,5 +1,6 @@
 import { api } from "./api.js";
 import { renderA11yAndAuditPanel } from "./panels/a11y_and_audit.js";
+import { renderHarAndMerklePanel } from "./panels/har_and_merkle.js";
 import { renderListsAndDns } from "./panels/lists_and_dns.js";
 import { renderPlatformMatrix } from "./panels/matrix_view.js";
 import { renderPolicyConsole } from "./panels/policy_console.js";
@@ -46,6 +47,9 @@ async function loadTab(tabId: string): Promise<void> {
     } else if (tabId === "a11y") {
       const el = document.getElementById("tab-a11y")!;
       await renderA11yAndAuditPanel(el);
+    } else if (tabId === "har-vast") {
+      const el = document.getElementById("tab-har-vast")!;
+      await renderHarAndMerklePanel(el, showError);
     } else if (tabId === "matrix") {
       const el = document.getElementById("tab-matrix")!;
       await renderPlatformMatrix(el);

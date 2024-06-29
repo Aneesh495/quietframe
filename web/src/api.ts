@@ -2,11 +2,13 @@ import {
   BreakageReplayReport,
   DecisionTrace,
   DnsCompareResponse,
+  HarArchiveDocument,
   ListManifest,
   MatrixEntry,
   PolicySummary,
   ProtectiveDecision,
   ResourceType,
+  VastLabResponse,
 } from "./types.js";
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
@@ -87,4 +89,10 @@ export const api = {
     requestJson<BreakageReplayReport>("/api/lab/replay", { method: "POST" }),
 
   matrix: () => requestJson<{ entries: MatrixEntry[] }>("/api/matrix"),
+
+  labHar: () => requestJson<HarArchiveDocument>("/api/lab/har"),
+
+  labVast: () => requestJson<VastLabResponse>("/api/lab/vast"),
+
+  listProvenance: () => requestJson<Record<string, unknown>>("/api/lists/provenance"),
 };

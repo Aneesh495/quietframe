@@ -151,3 +151,61 @@ export interface MatrixEntry {
   boundary_reason: string;
   verified_in_ci_or_local: boolean;
 }
+
+export interface HarArchiveEntry {
+  pageref: string;
+  startedDateTime: string;
+  time: number;
+  request: {
+    method: string;
+    url: string;
+    httpVersion: string;
+    queryStringRedacted: boolean;
+  };
+  response: {
+    status: number;
+    statusText: string;
+    httpVersion: string;
+    bodySize: number;
+    _qfTransferBlocked: boolean;
+  };
+  _qfResourceType: string;
+  _qfPolicyAction: string;
+  _qfMatchedRuleId: string | null;
+  _qfCosmeticHiddenCount: number;
+  _qfNetworkBytesSaved: number;
+}
+
+export interface HarArchiveDocument {
+  log: {
+    version: string;
+    creator: { name: string; version: string };
+    pages: Array<{ id: string; startedDateTime: string; title: string }>;
+    entries: HarArchiveEntry[];
+    _qfArchiveSha256: string;
+  };
+}
+
+export interface VastPodItemVerdict {
+  ad_id: string;
+  break_type: string;
+  delivery_url: string;
+  action: string;
+  matched_rule_id: string | null;
+  stitched_boundary_reason: string | null;
+}
+
+export interface VastLabResponse {
+  pod_title: string;
+  feature_video_url: string;
+  eval: {
+    pod_title: string;
+    total_items: number;
+    separate_ads_blocked: number;
+    separate_ads_allowed: number;
+    stitched_ads_marked_unfilterable: number;
+    feature_video_action: string;
+    items_evaluated: VastPodItemVerdict[];
+  };
+  vmap_xml_preview: string;
+}
