@@ -6,6 +6,7 @@ pub mod canonical_json;
 pub mod config;
 pub mod confusables;
 pub mod crypto;
+pub mod dnssec_labels;
 pub mod error;
 pub mod idna;
 pub mod intl_tables;
@@ -13,6 +14,8 @@ pub mod ip_cidr;
 pub mod metrics;
 pub mod psl;
 pub mod psl_extended;
+pub mod rate_limiter;
+pub mod structured_log;
 pub mod types;
 pub mod url;
 
