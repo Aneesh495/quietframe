@@ -6,9 +6,11 @@ pub mod ast_diff;
 pub mod corpus_builder;
 pub mod css;
 pub mod css_parser;
+pub mod hosts_converter;
 pub mod lexer;
 pub mod linter;
 pub mod parser;
+pub mod ruleset_metrics;
 pub mod serializer;
 pub mod url_pattern_ast;
 
