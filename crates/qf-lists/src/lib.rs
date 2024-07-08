@@ -1,6 +1,7 @@
 //! Versioned filter list ingestion, cryptographic verification, diffing, atomic storage, and LKG rollback.
 
 pub mod builtin;
+pub mod compaction;
 pub mod diff;
 pub mod feed_scheduler;
 pub mod manifest;
@@ -8,6 +9,7 @@ pub mod merkle_bundle;
 pub mod patch;
 pub mod provenance;
 pub mod store;
+pub mod trust_store;
 pub mod updater;
 
 pub use builtin::{builtin_trust_anchor, default_builtin_lists, BuiltinListBundle};
