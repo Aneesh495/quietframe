@@ -14,9 +14,11 @@ pub mod ir;
 pub mod match_profiler;
 pub mod overrides;
 pub mod planner;
+pub mod radix_ip_table;
 pub mod regex_vm;
 pub mod rule_merger;
 pub mod serializer_ir;
+pub mod shadow_analyzer;
 pub mod trie_compact;
 
 pub use compiler::{compile_lists, compile_parsed_rules, CompileInputList};
