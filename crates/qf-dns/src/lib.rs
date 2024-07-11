@@ -4,8 +4,10 @@
 pub mod acl_policy;
 pub mod cache;
 pub mod doh;
+pub mod dot_codec;
 pub mod edns_codec;
 pub mod forwarder;
+pub mod metrics_export;
 pub mod packet;
 pub mod policy;
 pub mod rpz_export;
