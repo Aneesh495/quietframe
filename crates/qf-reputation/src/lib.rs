@@ -10,6 +10,8 @@ pub mod homoglyph_db;
 pub mod privacy;
 pub mod redirect_graph;
 pub mod scorer;
+pub mod url_features;
+pub mod whitelist_guard;
 
 pub use decision_tree::{
     evaluate_protective_warning, DecisionOutcome, DecisionTreeStep, ProtectiveDecision,
