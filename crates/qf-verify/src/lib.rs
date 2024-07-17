@@ -2,12 +2,14 @@
 //! independent acceptance bundle verifier, and semantic negative controls.
 
 pub mod bench;
+pub mod coverage_audit;
 pub mod e2e_ingest;
 pub mod gates;
 pub mod har_audit;
 pub mod matrix_audit;
 pub mod neg_controls;
 pub mod replay_fuzz;
+pub mod replay_verifier;
 pub mod report_render;
 pub mod soak;
 pub mod verifier;

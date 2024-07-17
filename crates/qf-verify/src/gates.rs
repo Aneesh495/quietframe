@@ -327,7 +327,9 @@ async fn run_g03_dns_check(
 }
 
 fn run_g04_recovery_check(cfg: &PolicyConfigV1, now: u64) -> QfResult<G04ListRecoveryReport> {
-    let dir = std::env::temp_dir().join(format!("qf_g04_verify_{}", std::process::id()));
+    static G04_SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+    let seq = G04_SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let dir = std::env::temp_dir().join(format!("qf_g04_verify_{}_{}", std::process::id(), seq));
     let _ = fs::remove_dir_all(&dir);
 
     let good_key = SigningKeyMaterial::from_seed_bytes(&[0x33u8; 32])?;
