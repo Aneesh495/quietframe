@@ -3,11 +3,13 @@
 
 pub mod a11y_audit;
 pub mod extended_api;
+pub mod fixture_generator;
 pub mod fixtures;
 pub mod har_recorder;
 pub mod html_report;
 pub mod profile_runner;
 pub mod replay;
+pub mod scenario_matrix;
 pub mod server;
 pub mod synthetic_catalog;
 pub mod vmap_vast_sim;
