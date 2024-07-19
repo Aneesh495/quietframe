@@ -1,6 +1,7 @@
 use clap::{Parser, Subcommand};
 mod commands_ext;
 mod diagnostics_cmd;
+mod export_cmd;
 mod output_fmt;
 use qf_adapters::{
     build_platform_media_matrix, package_directory_to_zip, translate_to_chromium_dnr,
@@ -175,6 +176,17 @@ enum Commands {
     DiagnosticsSuite {
         #[arg(long, default_value = "malvertising-sim.qf.test")]
         host: String,
+    },
+    /// Report cross-platform translation parity across Chromium, Firefox, and Safari.
+    AdapterParity,
+    /// Analyze static rule shadowing across compiled filter lists.
+    ShadowReport,
+    /// Compare default, strict protective, and temporary allowlist outcomes on lab scenarios.
+    ScenarioMatrix,
+    /// Audit acceptance bundle artifact completeness and gate traceability.
+    CoverageAudit {
+        #[arg(long, default_value = "evidence/acceptance_bundle")]
+        bundle: PathBuf,
     },
 }
 
@@ -375,6 +387,10 @@ async fn dispatch(cli: Cli) -> QfResult<()> {
         Commands::VastSim => diagnostics_cmd::cmd_vast_sim(&cfg, now),
         Commands::HarExport { out } => diagnostics_cmd::cmd_har_export(&out, &cfg, now),
         Commands::DiagnosticsSuite { host } => diagnostics_cmd::cmd_diagnostics_suite(&host),
+        Commands::AdapterParity => export_cmd::cmd_adapter_parity(&cfg, now),
+        Commands::ShadowReport => export_cmd::cmd_shadow_report(&cfg, now),
+        Commands::ScenarioMatrix => export_cmd::cmd_scenario_matrix(&cfg, now),
+        Commands::CoverageAudit { bundle } => export_cmd::cmd_coverage_audit(&bundle),
     }
 }
 
