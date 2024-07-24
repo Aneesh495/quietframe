@@ -4,6 +4,7 @@
 pub mod acl_policy;
 pub mod cache;
 pub mod doh;
+pub mod doh_wire;
 pub mod dot_codec;
 pub mod edns_codec;
 pub mod forwarder;
@@ -12,6 +13,7 @@ pub mod packet;
 pub mod policy;
 pub mod rpz_export;
 pub mod server;
+pub mod split_horizon;
 pub mod tcp_pool;
 pub mod wire_fuzz;
 pub mod zone_engine;
