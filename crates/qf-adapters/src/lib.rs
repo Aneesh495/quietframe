@@ -3,6 +3,7 @@
 
 pub mod adapter_parity;
 pub mod chrome_crx;
+pub mod chromium_cs_injector;
 pub mod chromium_dnr;
 pub mod chromium_splitter;
 pub mod dnr_optimizer;
@@ -13,6 +14,7 @@ pub mod matrix;
 pub mod packager;
 pub mod safari_cb;
 pub mod safari_project;
+pub mod safari_rule_compiler;
 pub mod safari_validator;
 pub mod webext_packager;
 
