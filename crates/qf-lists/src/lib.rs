@@ -6,9 +6,11 @@ pub mod diff;
 pub mod feed_scheduler;
 pub mod manifest;
 pub mod merkle_bundle;
+pub mod mirror_quorum;
 pub mod patch;
 pub mod provenance;
 pub mod store;
+pub mod subscription_catalog;
 pub mod trust_store;
 pub mod updater;
 
