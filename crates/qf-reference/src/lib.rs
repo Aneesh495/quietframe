@@ -4,6 +4,7 @@
 pub mod abp_spec_vectors;
 pub mod baseline;
 pub mod diff_harness;
+pub mod fuzz_oracle;
 pub mod generator;
 pub mod interpreter;
 pub mod property_suite;
