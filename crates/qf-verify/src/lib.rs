@@ -2,6 +2,8 @@
 //! independent acceptance bundle verifier, and semantic negative controls.
 
 pub mod bench;
+pub mod bench_stats;
+pub mod bundle_signer;
 pub mod coverage_audit;
 pub mod e2e_ingest;
 pub mod gates;
