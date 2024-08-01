@@ -4,6 +4,7 @@
 pub mod audit_trail;
 pub mod bloom_filter;
 pub mod decision_tree;
+pub mod domain_age_heuristics;
 pub mod feed;
 pub mod heuristic_rules;
 pub mod homoglyph_db;
