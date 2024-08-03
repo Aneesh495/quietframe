@@ -1,6 +1,7 @@
 //! Filter dialect lexer, typed AST, rewrite-free cosmetic validator, and canonical serializer.
 
 pub mod abp_compat;
+pub mod abp_extended_modifiers;
 pub mod ast;
 pub mod ast_diff;
 pub mod corpus_builder;
