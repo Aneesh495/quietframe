@@ -13,6 +13,7 @@ pub mod scenario_matrix;
 pub mod server;
 pub mod synthetic_catalog;
 pub mod vmap_vast_sim;
+pub mod ws_beacon_trap;
 
 pub use fixtures::{
     animated_promo_gif, banner_static_svg, frame_creative_html, hero_photo_svg, lab_suite_html,

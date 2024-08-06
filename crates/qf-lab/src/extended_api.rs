@@ -11,6 +11,8 @@ use axum::routing::{get, post};
 use axum::{Json, Router};
 use qf_compiler::explainer::{simulate_override_impact, trace_rule_candidates};
 use qf_compiler::planner::build_compilation_plan;
+use qf_adapters::adapter_parity::analyze_adapter_parity;
+use qf_compiler::shadow_analyzer::analyze_policy_shadowing;
 use qf_core::metrics::OpenMetricsRegistry;
 use qf_core::{PolicyCategory, RequestContext, ResourceType};
 use qf_dialect::linter::lint_parsed_list;
@@ -33,6 +35,8 @@ pub fn attach_extended_routes(router: Router<Arc<RwLock<LabState>>>) -> Router<A
         .route("/api/compiler/plan", get(api_compiler_plan))
         .route("/api/compiler/explain", post(api_compiler_explain))
         .route("/api/compiler/what-if", post(api_compiler_what_if))
+        .route("/api/compiler/shadows", get(api_compiler_shadows))
+        .route("/api/adapters/parity", get(api_adapters_parity))
         .route("/api/lists/provenance", get(api_lists_provenance))
         .route("/api/dns/rpz", get(api_dns_rpz))
         .route("/dns-query", get(api_dns_doh_json))
@@ -258,6 +262,16 @@ async fn api_lab_vast(State(state): State<Arc<RwLock<LabState>>>) -> impl IntoRe
             Json(serde_json::to_value(e).unwrap()),
         ),
     }
+}
+
+async fn api_compiler_shadows(State(state): State<Arc<RwLock<LabState>>>) -> impl IntoResponse {
+    let g = state.read().unwrap();
+    Json(analyze_policy_shadowing(&g.policy))
+}
+
+async fn api_adapters_parity(State(state): State<Arc<RwLock<LabState>>>) -> impl IntoResponse {
+    let g = state.read().unwrap();
+    Json(analyze_adapter_parity(&g.policy, &g.config, false, true, true))
 }
 
 #[derive(Deserialize)]
