@@ -3,6 +3,7 @@ mod commands_ext;
 mod diagnostics_cmd;
 mod export_cmd;
 mod output_fmt;
+mod policy_audit_cmd;
 use qf_adapters::{
     build_platform_media_matrix, package_directory_to_zip, translate_to_chromium_dnr,
     translate_to_firefox_bundle, translate_to_safari_cb, PackageManifest,
@@ -185,6 +186,24 @@ enum Commands {
     ScenarioMatrix,
     /// Audit acceptance bundle artifact completeness and gate traceability.
     CoverageAudit {
+        #[arg(long, default_value = "evidence/acceptance_bundle")]
+        bundle: PathBuf,
+    },
+    /// Run seeded fuzz oracle verifying compiler vs reference equivalence.
+    FuzzOracle {
+        #[arg(long, default_value_t = 1365000100)]
+        seed: u64,
+        #[arg(long, default_value_t = 40)]
+        trials: usize,
+        #[arg(long, default_value_t = 100)]
+        requests_per_trial: usize,
+    },
+    /// Display filter modifier compatibility matrix and RPZ conversion metrics.
+    DialectCompat,
+    /// Evaluate G05 statistical significance and WebSocket/beacon trap suites.
+    BenchStats,
+    /// Sign an existing acceptance bundle manifest with Ed25519 receipt.
+    SignBundle {
         #[arg(long, default_value = "evidence/acceptance_bundle")]
         bundle: PathBuf,
     },
@@ -391,6 +410,14 @@ async fn dispatch(cli: Cli) -> QfResult<()> {
         Commands::ShadowReport => export_cmd::cmd_shadow_report(&cfg, now),
         Commands::ScenarioMatrix => export_cmd::cmd_scenario_matrix(&cfg, now),
         Commands::CoverageAudit { bundle } => export_cmd::cmd_coverage_audit(&bundle),
+        Commands::FuzzOracle {
+            seed,
+            trials,
+            requests_per_trial,
+        } => policy_audit_cmd::cmd_fuzz_oracle(seed, trials, requests_per_trial),
+        Commands::DialectCompat => policy_audit_cmd::cmd_dialect_compat(),
+        Commands::BenchStats => policy_audit_cmd::cmd_bench_stats(&cfg, now),
+        Commands::SignBundle { bundle } => policy_audit_cmd::cmd_sign_bundle(&bundle, now),
     }
 }
 
