@@ -1,4 +1,5 @@
 import {
+  AdapterParityReport,
   BreakageReplayReport,
   DecisionTrace,
   DnsCompareResponse,
@@ -8,6 +9,7 @@ import {
   PolicySummary,
   ProtectiveDecision,
   ResourceType,
+  ShadowAuditReport,
   VastLabResponse,
 } from "./types.js";
 
@@ -95,4 +97,8 @@ export const api = {
   labVast: () => requestJson<VastLabResponse>("/api/lab/vast"),
 
   listProvenance: () => requestJson<Record<string, unknown>>("/api/lists/provenance"),
+
+  compilerShadows: () => requestJson<ShadowAuditReport>("/api/compiler/shadows"),
+
+  adapterParity: () => requestJson<AdapterParityReport>("/api/adapters/parity"),
 };

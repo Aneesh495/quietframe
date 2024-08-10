@@ -209,3 +209,42 @@ export interface VastLabResponse {
   };
   vmap_xml_preview: string;
 }
+
+export interface ShadowFinding {
+  shadowed_rule_id: string;
+  shadowed_list_id: string;
+  shadowed_raw: string;
+  shadowing_rule_id: string;
+  shadowing_list_id: string;
+  shadowing_raw: string;
+  shadow_kind: string;
+  explanation: string;
+}
+
+export interface ShadowAuditReport {
+  policy_sha256: string;
+  total_network_rules_scanned: number;
+  findings_count: number;
+  findings: ShadowFinding[];
+}
+
+export interface PlatformTranslationMetrics {
+  platform: string;
+  source_network_rules: number;
+  translated_network_rules: number;
+  source_cosmetic_rules: number;
+  translated_cosmetic_rules: number;
+  evicted_by_quota: number;
+  unsupported_by_platform: number;
+  translation_coverage_ratio: number;
+  runtime_verified_on_host: boolean;
+  limitation_note: string;
+}
+
+export interface AdapterParityReport {
+  policy_sha256: string;
+  source_network_rules: number;
+  source_cosmetic_rules: number;
+  platforms: PlatformTranslationMetrics[];
+  all_targets_within_quotas: boolean;
+}

@@ -6,6 +6,7 @@ import { renderPlatformMatrix } from "./panels/matrix_view.js";
 import { renderPolicyConsole } from "./panels/policy_console.js";
 import { renderLabAndReputation } from "./panels/reputation_and_lab.js";
 import { renderRuleDebuggerPanel } from "./panels/rule_debugger.js";
+import { renderShadowAndParityPanel } from "./panels/shadow_and_parity.js";
 import { renderTelemetryPanel } from "./panels/telemetry_charts.js";
 
 const errorBanner = document.getElementById("error-banner") as HTMLElement;
@@ -50,6 +51,9 @@ async function loadTab(tabId: string): Promise<void> {
     } else if (tabId === "har-vast") {
       const el = document.getElementById("tab-har-vast")!;
       await renderHarAndMerklePanel(el, showError);
+    } else if (tabId === "shadow-parity") {
+      const el = document.getElementById("tab-shadow-parity")!;
+      await renderShadowAndParityPanel(el, showError);
     } else if (tabId === "matrix") {
       const el = document.getElementById("tab-matrix")!;
       await renderPlatformMatrix(el);
