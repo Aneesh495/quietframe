@@ -10,6 +10,7 @@ pub mod dfa_minimizer;
 pub mod domain_trie;
 pub mod evaluator;
 pub mod explainer;
+pub mod fast_path_cache;
 pub mod glushkov_nfa;
 pub mod ir;
 pub mod ir_diff;
