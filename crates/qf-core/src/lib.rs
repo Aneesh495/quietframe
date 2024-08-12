@@ -13,6 +13,7 @@ pub mod intl_punycode_confusables;
 pub mod intl_tables;
 pub mod ip_cidr;
 pub mod metrics;
+pub mod policy_profile;
 pub mod psl;
 pub mod psl_extended;
 pub mod rate_limiter;
