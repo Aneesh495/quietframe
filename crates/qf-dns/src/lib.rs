@@ -15,6 +15,7 @@ pub mod rpz_export;
 pub mod server;
 pub mod split_horizon;
 pub mod tcp_pool;
+pub mod wildcard_zone;
 pub mod wire_fuzz;
 pub mod zone_engine;
 
