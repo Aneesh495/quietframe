@@ -2,6 +2,7 @@
 
 pub mod builtin;
 pub mod compaction;
+pub mod delta_applier;
 pub mod diff;
 pub mod feed_scheduler;
 pub mod manifest;
