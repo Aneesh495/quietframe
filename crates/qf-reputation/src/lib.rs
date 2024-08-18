@@ -8,6 +8,7 @@ pub mod domain_age_heuristics;
 pub mod feed;
 pub mod heuristic_rules;
 pub mod homoglyph_db;
+pub mod interstitial_view;
 pub mod privacy;
 pub mod redirect_graph;
 pub mod scorer;
