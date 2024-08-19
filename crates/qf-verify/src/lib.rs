@@ -13,6 +13,7 @@ pub mod neg_controls;
 pub mod replay_fuzz;
 pub mod replay_verifier;
 pub mod report_render;
+pub mod snapshot_diff_audit;
 pub mod soak;
 pub mod verifier;
 
