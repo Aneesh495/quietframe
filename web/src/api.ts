@@ -101,4 +101,21 @@ export const api = {
   compilerShadows: () => requestJson<ShadowAuditReport>("/api/compiler/shadows"),
 
   adapterParity: () => requestJson<AdapterParityReport>("/api/adapters/parity"),
+
+  dnsRpz: () => requestJson<Record<string, unknown>>("/api/dns/rpz"),
+
+  dohJson: (name: string, rtype: number) =>
+    requestJson<Record<string, unknown>>(
+      `/dns-query?name=${encodeURIComponent(name)}&type=${encodeURIComponent(String(rtype))}`
+    ),
+
+  labProfile: () => requestJson<Record<string, unknown>>("/api/lab/profile"),
+
+  openMetrics: async (): Promise<string> => {
+    const resp = await fetch("/metrics");
+    if (!resp.ok) {
+      throw new Error(`HTTP ${resp.status} from /metrics`);
+    }
+    return resp.text();
+  },
 };

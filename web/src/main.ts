@@ -1,9 +1,11 @@
 import { api } from "./api.js";
 import { renderA11yAndAuditPanel } from "./panels/a11y_and_audit.js";
+import { renderDnsWireSandbox } from "./panels/dns_wire_sandbox.js";
 import { renderHarAndMerklePanel } from "./panels/har_and_merkle.js";
 import { renderListsAndDns } from "./panels/lists_and_dns.js";
 import { renderPlatformMatrix } from "./panels/matrix_view.js";
 import { renderPolicyConsole } from "./panels/policy_console.js";
+import { renderProfilerBenchmarksPanel } from "./panels/profiler_benchmarks.js";
 import { renderLabAndReputation } from "./panels/reputation_and_lab.js";
 import { renderRuleDebuggerPanel } from "./panels/rule_debugger.js";
 import { renderShadowAndParityPanel } from "./panels/shadow_and_parity.js";
@@ -54,6 +56,12 @@ async function loadTab(tabId: string): Promise<void> {
     } else if (tabId === "shadow-parity") {
       const el = document.getElementById("tab-shadow-parity")!;
       await renderShadowAndParityPanel(el, showError);
+    } else if (tabId === "dns-sandbox") {
+      const el = document.getElementById("tab-dns-sandbox")!;
+      await renderDnsWireSandbox(el, showError);
+    } else if (tabId === "profiler") {
+      const el = document.getElementById("tab-profiler")!;
+      await renderProfilerBenchmarksPanel(el, showError);
     } else if (tabId === "matrix") {
       const el = document.getElementById("tab-matrix")!;
       await renderPlatformMatrix(el);
