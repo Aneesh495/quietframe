@@ -5,6 +5,7 @@ pub mod ac_matcher;
 pub mod bloom_prefilter;
 pub mod compiler;
 pub mod cosmetic_index;
+pub mod decision_batch;
 pub mod dfa_cache;
 pub mod dfa_minimizer;
 pub mod domain_trie;
