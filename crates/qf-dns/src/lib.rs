@@ -18,6 +18,7 @@ pub mod tcp_pool;
 pub mod wildcard_zone;
 pub mod wire_fuzz;
 pub mod zone_engine;
+pub mod zone_transfer;
 
 pub use cache::{CacheStats, DnsCacheEntry, DnsPolicyCache};
 pub use packet::{
