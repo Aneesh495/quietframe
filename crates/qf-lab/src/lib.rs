@@ -2,6 +2,7 @@
 //! shared-host video+ad test site, reproducible breakage replay, and Axum control-plane server.
 
 pub mod a11y_audit;
+pub mod csp_isolation_check;
 pub mod extended_api;
 pub mod fixture_generator;
 pub mod fixtures;
