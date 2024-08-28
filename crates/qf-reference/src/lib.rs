@@ -7,6 +7,7 @@ pub mod diff_harness;
 pub mod fuzz_oracle;
 pub mod generator;
 pub mod interpreter;
+pub mod precedence_proof;
 pub mod property_suite;
 pub mod real_corpus;
 pub mod spec_checker;
