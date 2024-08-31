@@ -4,6 +4,7 @@ mod diagnostics_cmd;
 mod export_cmd;
 mod output_fmt;
 mod policy_audit_cmd;
+mod telemetry_cmd;
 use qf_adapters::{
     build_platform_media_matrix, package_directory_to_zip, translate_to_chromium_dnr,
     translate_to_firefox_bundle, translate_to_safari_cb, PackageManifest,
@@ -206,6 +207,19 @@ enum Commands {
     SignBundle {
         #[arg(long, default_value = "evidence/acceptance_bundle")]
         bundle: PathBuf,
+    },
+    /// Run 32-state precedence proof and synthetic lab CSP isolation check.
+    PrecedenceProof,
+    /// Validate compiled Chromium MV3 DNR rules against schema and RE2 constraints.
+    DnrValidate,
+    /// Display IXFR/AXFR DNS zone snapshot journal from builtin whole-host rules.
+    ZoneJournal,
+    /// Compare two acceptance bundles to detect accuracy or throughput regressions.
+    RegressionAudit {
+        #[arg(long, default_value = "evidence/acceptance_bundle")]
+        baseline: PathBuf,
+        #[arg(long, default_value = "evidence/acceptance_bundle")]
+        candidate: PathBuf,
     },
 }
 
@@ -418,6 +432,13 @@ async fn dispatch(cli: Cli) -> QfResult<()> {
         Commands::DialectCompat => policy_audit_cmd::cmd_dialect_compat(),
         Commands::BenchStats => policy_audit_cmd::cmd_bench_stats(&cfg, now),
         Commands::SignBundle { bundle } => policy_audit_cmd::cmd_sign_bundle(&bundle, now),
+        Commands::PrecedenceProof => telemetry_cmd::cmd_precedence_and_csp_proof(),
+        Commands::DnrValidate => telemetry_cmd::cmd_dnr_validate(&cfg, now),
+        Commands::ZoneJournal => telemetry_cmd::cmd_zone_journal(),
+        Commands::RegressionAudit {
+            baseline,
+            candidate,
+        } => telemetry_cmd::cmd_regression_audit(&baseline, &candidate),
     }
 }
 
