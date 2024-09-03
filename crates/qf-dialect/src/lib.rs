@@ -5,6 +5,7 @@ pub mod abp_extended_modifiers;
 pub mod ast;
 pub mod ast_diff;
 pub mod corpus_builder;
+pub mod cosmetic_domain_index;
 pub mod css;
 pub mod css_parser;
 pub mod hosts_converter;
