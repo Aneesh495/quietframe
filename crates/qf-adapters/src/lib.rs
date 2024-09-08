@@ -8,6 +8,7 @@ pub mod chromium_dnr;
 pub mod chromium_splitter;
 pub mod dnr_optimizer;
 pub mod dnr_rule_validator;
+pub mod extension_telemetry_export;
 pub mod firefox_ext;
 pub mod firefox_manifest;
 pub mod firefox_rules_compiler;
