@@ -183,7 +183,13 @@ fn run_one_control<F>(
 where
     F: FnOnce(&Path) -> QfResult<()>,
 {
-    let tmp = std::env::temp_dir().join(format!("qf_nc_{control_id}_{}", std::process::id()));
+    static NC_SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+    let seq = NC_SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let tmp = std::env::temp_dir().join(format!(
+        "qf_nc_{control_id}_{}_{}",
+        std::process::id(),
+        seq
+    ));
     let _ = fs::remove_dir_all(&tmp);
     fs::create_dir_all(&tmp)
         .map_err(|e| QfError::atomic_io(format!("create nc dir: {e}")))?;

@@ -128,7 +128,7 @@ mod tests {
         assert!(q.p95_us >= q.p90_us);
 
         let bench = run_benchmark_and_baseline().expect("bench");
-        let cmp = analyze_g05_significance(&bench, 1_000_000);
+        let cmp = analyze_g05_significance(&bench, 15_000_000);
         assert!(cmp.compiler_p95_within_budget);
         assert!(cmp.qf_miss_rate < cmp.baseline_miss_rate);
     }

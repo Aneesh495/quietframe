@@ -1,6 +1,7 @@
 //! Acceptance campaign runner (G01-G06), statistical benchmark & baseline comparison,
 //! independent acceptance bundle verifier, and semantic negative controls.
 
+pub mod audit_summary_export;
 pub mod bench;
 pub mod bench_stats;
 pub mod bundle_signer;
