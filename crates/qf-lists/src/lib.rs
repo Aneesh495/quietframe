@@ -1,6 +1,7 @@
 //! Versioned filter list ingestion, cryptographic verification, diffing, atomic storage, and LKG rollback.
 
 pub mod builtin;
+pub mod bundle_archiver;
 pub mod compaction;
 pub mod delta_applier;
 pub mod diff;
