@@ -5,6 +5,7 @@ import { renderHarAndMerklePanel } from "./panels/har_and_merkle.js";
 import { renderListsAndDns } from "./panels/lists_and_dns.js";
 import { renderPlatformMatrix } from "./panels/matrix_view.js";
 import { renderPolicyConsole } from "./panels/policy_console.js";
+import { renderProfilePresetsPanel } from "./panels/profile_presets.js";
 import { renderProfilerBenchmarksPanel } from "./panels/profiler_benchmarks.js";
 import { renderLabAndReputation } from "./panels/reputation_and_lab.js";
 import { renderRuleDebuggerPanel } from "./panels/rule_debugger.js";
@@ -62,6 +63,9 @@ async function loadTab(tabId: string): Promise<void> {
     } else if (tabId === "profiler") {
       const el = document.getElementById("tab-profiler")!;
       await renderProfilerBenchmarksPanel(el, showError);
+    } else if (tabId === "presets") {
+      const el = document.getElementById("tab-presets")!;
+      await renderProfilePresetsPanel(el);
     } else if (tabId === "matrix") {
       const el = document.getElementById("tab-matrix")!;
       await renderPlatformMatrix(el);
