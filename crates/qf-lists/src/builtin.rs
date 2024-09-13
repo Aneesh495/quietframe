@@ -168,7 +168,7 @@ const VIDEO_ADS_BASELINE_TEXT: &str = r#"! Title: Quietframe Video Ads Baseline
 ! Quietframe-Schema: 1
 ||vast-ad.qf.test^$media,xmlhttprequest,category=video_ads
 ||shared-media.qf.test/ads/$media,xmlhttprequest,category=video_ads
-*/shared-video/ads/preroll-ad.mp4$media,category=video_ads
+*/shared-video/ads/preroll-ad.mp4$media,xmlhttprequest,category=video_ads
 */shared-video/ads/vast.xml$xmlhttprequest,category=video_ads
 "#;
 
@@ -179,8 +179,8 @@ const COMPAT_EXCEPTIONS_TEXT: &str = r#"! Title: Quietframe Compatibility Except
 @@||auth.qf.test^$document,xmlhttprequest,important,category=compat
 @@*/fixtures/auth/login$xmlhttprequest,document,important,category=compat
 @@*/fixtures/nav/article$document,important,category=compat
-@@||shared-media.qf.test/media/$media,important,category=compat
-@@*/shared-video/media/feature.mp4$media,important,category=compat
+@@||shared-media.qf.test/media/$media,xmlhttprequest,important,category=compat
+@@*/shared-video/media/feature.mp4$media,xmlhttprequest,important,category=compat
 "#;
 
 #[cfg(test)]
