@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "chromium": {
+    "browser": "chromium_mv3",
+    "executable": "/Users/aneeshkrishna/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+    "extension_id": "fjpeidhhjiiokjokkifeengmgacabeac",
+    "labChecks": {
+      "staticImgNaturalWidth": 0,
+      "gifImgNaturalWidth": 0,
+      "legitHeroNaturalWidth": 360,
+      "overlayHidden": true,
+      "bannerHidden": true,
+      "trackerStatus": "blocked",
+      "trackerScriptRan": false
+    },
+    "loginStatus": "authenticated",
+    "navHeading": "Legitimate Article Loaded",
+    "popupBlockedTabsDelta": 0,
+    "serverHitsObserved": [
+      "/fixtures/page/lab-suite.html",
+      "/fixtures/content/hero-photo.svg",
+      "/fixtures/auth/login"
+    ],
+    "sharedVideoBeforeAllowlist": {
+      "videoState": {
+        "featureStatus": "playable",
+        "prerollStatus": "blocked",
+        "vastStatus": "blocked",
+        "canPlay": true
+      },
+      "readyState": 4
+    },
+    "sharedVideoDuringAllowlist": {
+      "featureStatus": "playable",
+      "prerollStatus": "allowed",
+      "vastStatus": "allowed",
+      "canPlay": true
+    },
+    "allowlistRecovery": {
+      "overlayRestoredVisible": true,
+      "mainVisible": true,
+      "navVisible": true
+    },
+    "unsupportedOutcome": {
+      "stitched": "unfilterable_allowed",
+      "procVisible": true
+    },
+    "passed": true
+  },
+  "firefox": {
+    "browser": "firefox_webext",
+    "executable": "/Applications/Firefox.app/Contents/MacOS/firefox",
+    "installed_addon_id": "quietframe@quietframe.local",
+    "navigated_via_rdp": true,
+    "lab_hits_observed": [
+      "/fixtures/page/lab-suite.html",
+      "/fixtures/content/hero-photo.svg"
+    ],
+    "shared_video_hits_observed": [
+      "/shared-video",
+      "/shared-video/media/feature.mp4"
+    ],
+    "blocked_lab_ads": true,
+    "blocked_shared_video_ad": true,
+    "passed": true
+  },
+  "passed": true
+}

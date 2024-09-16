@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "chromium": {
+    "before_allowlist": {
+      "videoState": {
+        "featureStatus": "playable",
+        "prerollStatus": "blocked",
+        "vastStatus": "blocked",
+        "canPlay": true
+      },
+      "readyState": 4
+    },
+    "during_allowlist": {
+      "featureStatus": "playable",
+      "prerollStatus": "allowed",
+      "vastStatus": "allowed",
+      "canPlay": true
+    }
+  },
+  "firefox": {
+    "hits_observed": [
+      "/shared-video",
+      "/shared-video/media/feature.mp4"
+    ],
+    "blocked_shared_video_ad": true
+  },
+  "passed": true
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "bundle_dir": "evidence/acceptance_bundle",
+  "verified_file_count": 8,
+  "invariants": [
+    {
+      "check_name": "manifest_sha256_integrity",
+      "passed": true,
+      "detail": "verified 8 artifact SHA-256 digests"
+    },
+    {
+      "check_name": "g01_differential_500k",
+      "passed": true,
+      "detail": "500000 pairs, 0 mismatches"
+    },
+    {
+      "check_name": "independent_reference_recomputation",
+      "passed": true,
+      "detail": "recomputed 4 decisive samples cleanly"
+    },
+    {
+      "check_name": "g03_dns_shared_host_and_reload",
+      "passed": true,
+      "detail": "shared-host limitation preserved and 0 queries dropped during reload"
+    },
+    {
+      "check_name": "g04_list_integrity_and_lkg",
+      "passed": true,
+      "detail": "expired/bad-sig/partial rejected, corrupt cache recovered LKG, attribution stable"
+    },
+    {
+      "check_name": "g05_metrics_and_baseline_superiority",
+      "passed": true,
+      "detail": "compiler p95=17386us, qf_miss=0.100 vs base_miss=0.200"
+    },
+    {
+      "check_name": "network_vs_cosmetic_separation",
+      "passed": true,
+      "detail": "cosmetic hides strictly report 0 network bytes saved"
+    },
+    {
+      "check_name": "g02_browser_e2e_enforcement",
+      "passed": true,
+      "detail": "chromium=true, firefox=true, shared_video=true, safari=compiled_json_unverified_runtime_no_xcode"
+    }
+  ],
+  "all_passed": true
+}

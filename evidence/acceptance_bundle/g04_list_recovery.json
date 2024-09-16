@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "initial_revision": 1,
+  "expired_rejected_preserved_policy": true,
+  "bad_signature_rejected_preserved_policy": true,
+  "partial_update_rejected_preserved_policy": true,
+  "corrupt_cache_recovered_lkg": true,
+  "attribution_rule_before": "g04-ads:L1",
+  "attribution_rule_after_failures": "g04-ads:L1",
+  "attribution_stable": true,
+  "passed": true
+}

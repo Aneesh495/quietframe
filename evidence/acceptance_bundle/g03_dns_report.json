@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "blocked_host_decision": {
+    "query_host": "beacon.qf.test",
+    "action": "block_host",
+    "block_mode": "nx_domain",
+    "matched_rule_id": "qf-trackers-baseline:L8",
+    "list_id": "qf-trackers-baseline",
+    "ttl_secs": 60,
+    "from_cache": false,
+    "policy_sha256": "96fad79e55cf1baa5ca6be94d7518c86e74a8842b9c0809972014c2a776a5ec0",
+    "shared_host_limitation": {
+      "has_path_level_rules_for_host": false,
+      "path_level_ad_rules": [],
+      "path_level_allow_rules": [],
+      "dns_can_differentiate_paths": false,
+      "explanation": "No shared-host path rules detected for beacon.qf.test."
+    },
+    "explanation": "DNS blocked host beacon.qf.test via 0.0.0.0 beacon.qf.test (qf-trackers-baseline v2026.12.14.1)"
+  },
+  "shared_host_decision": {
+    "query_host": "shared-media.qf.test",
+    "action": "allow_host",
+    "block_mode": null,
+    "matched_rule_id": null,
+    "list_id": null,
+    "ttl_secs": 60,
+    "from_cache": false,
+    "policy_sha256": "96fad79e55cf1baa5ca6be94d7518c86e74a8842b9c0809972014c2a776a5ec0",
+    "shared_host_limitation": {
+      "has_path_level_rules_for_host": true,
+      "path_level_ad_rules": [
+        "||shared-media.qf.test/ads/$media,xmlhttprequest,category=video_ads"
+      ],
+      "path_level_allow_rules": [
+        "@@||shared-media.qf.test/media/$media,xmlhttprequest,important,category=compat"
+      ],
+      "dns_can_differentiate_paths": false,
+      "explanation": "Host shared-media.qf.test has path-level rules (ad: 1, allow: 1). DNS protocol RFC 1035 exposes only the hostname without HTTP URL paths, so DNS cannot block ads without also blocking co-hosted content."
+    },
+    "explanation": "DNS allowed shared-media.qf.test because only path-scoped rules exist (||shared-media.qf.test/ads/$media,xmlhttprequest,category=video_ads); DNS sees only the hostname and leaves path differentiation to browser adapters."
+  },
+  "ttl_clamped_ok": true,
+  "clock_skew_eviction_ok": true,
+  "concurrent_queries_sent": 40,
+  "concurrent_queries_succeeded": 40,
+  "dropped_during_reload": 0,
+  "policy_reloads_observed": 1,
+  "passed": true
+}

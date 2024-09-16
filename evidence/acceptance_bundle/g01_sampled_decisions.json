@@ -1,0 +1,120 @@
+[
+  {
+    "request": {
+      "request_url": "https://adserv.qf.test/banner.png",
+      "initiator_url": "https://news.qf.test/",
+      "frame_ancestors": [],
+      "resource_type": "image",
+      "timestamp_unix": 1765000100,
+      "is_protective_opt_in": false
+    },
+    "trace": {
+      "action": "block",
+      "precedence": "standard_block",
+      "resource_type": "image",
+      "category": "ads",
+      "rule_id": "qf-ads-baseline:L5",
+      "list_id": "qf-ads-baseline",
+      "list_version": "2026.12.14.1",
+      "matched_pattern": "||adserv.qf.test^$image,subdocument,script,category=ads",
+      "expected_side_effect": "blocks_subresource_request",
+      "safe_undo": {
+        "action_label": "Temporarily allow news.qf.test for 15 minutes",
+        "override_to_apply": {
+          "kind": "temporary_site",
+          "host": "news.qf.test",
+          "allow": true,
+          "expires_at_unix": 1765001000,
+          "category": "ads",
+          "reason": "user safe undo"
+        },
+        "cli_command": "quietframe allow-temp --host news.qf.test --ttl 900"
+      },
+      "override_applied": null,
+      "explanation": "Block Image request to https://adserv.qf.test/banner.png matched ||adserv.qf.test^$image,subdocument,script,category=ads (qf-ads-baseline v2026.12.14.1)"
+    }
+  },
+  {
+    "request": {
+      "request_url": "https://shared-media.qf.test/ads/preroll-ad.mp4",
+      "initiator_url": "https://watch.qf.test/player",
+      "frame_ancestors": [],
+      "resource_type": "media",
+      "timestamp_unix": 1765000100,
+      "is_protective_opt_in": false
+    },
+    "trace": {
+      "action": "block",
+      "precedence": "standard_block",
+      "resource_type": "media",
+      "category": "video_ads",
+      "rule_id": "qf-video-ads-baseline:L6",
+      "list_id": "qf-video-ads-baseline",
+      "list_version": "2026.12.14.1",
+      "matched_pattern": "||shared-media.qf.test/ads/$media,xmlhttprequest,category=video_ads",
+      "expected_side_effect": "blocks_subresource_request",
+      "safe_undo": {
+        "action_label": "Temporarily allow watch.qf.test for 15 minutes",
+        "override_to_apply": {
+          "kind": "temporary_site",
+          "host": "watch.qf.test",
+          "allow": true,
+          "expires_at_unix": 1765001000,
+          "category": "video_ads",
+          "reason": "user safe undo"
+        },
+        "cli_command": "quietframe allow-temp --host watch.qf.test --ttl 900"
+      },
+      "override_applied": null,
+      "explanation": "Block Media request to https://shared-media.qf.test/ads/preroll-ad.mp4 matched ||shared-media.qf.test/ads/$media,xmlhttprequest,category=video_ads (qf-video-ads-baseline v2026.12.14.1)"
+    }
+  },
+  {
+    "request": {
+      "request_url": "https://shared-media.qf.test/media/feature.mp4",
+      "initiator_url": "https://watch.qf.test/player",
+      "frame_ancestors": [],
+      "resource_type": "media",
+      "timestamp_unix": 1765000100,
+      "is_protective_opt_in": false
+    },
+    "trace": {
+      "action": "allow",
+      "precedence": "important_exception",
+      "resource_type": "media",
+      "category": "compatibility",
+      "rule_id": "qf-compat-exceptions:L8",
+      "list_id": "qf-compat-exceptions",
+      "list_version": "2026.12.14.1",
+      "matched_pattern": "@@||shared-media.qf.test/media/$media,xmlhttprequest,important,category=compat",
+      "expected_side_effect": "preserves_legitimate_playback",
+      "safe_undo": null,
+      "override_applied": null,
+      "explanation": "Allow Media request to https://shared-media.qf.test/media/feature.mp4 matched @@||shared-media.qf.test/media/$media,xmlhttprequest,important,category=compat (qf-compat-exceptions v2026.12.14.1)"
+    }
+  },
+  {
+    "request": {
+      "request_url": "https://auth.qf.test/oauth/callback",
+      "initiator_url": "https://news.qf.test/",
+      "frame_ancestors": [],
+      "resource_type": "xml_http_request",
+      "timestamp_unix": 1765000100,
+      "is_protective_opt_in": false
+    },
+    "trace": {
+      "action": "allow",
+      "precedence": "important_exception",
+      "resource_type": "xml_http_request",
+      "category": "compatibility",
+      "rule_id": "qf-compat-exceptions:L5",
+      "list_id": "qf-compat-exceptions",
+      "list_version": "2026.12.14.1",
+      "matched_pattern": "@@||auth.qf.test^$document,xmlhttprequest,important,category=compat",
+      "expected_side_effect": "preserves_legitimate_playback",
+      "safe_undo": null,
+      "override_applied": null,
+      "explanation": "Allow XmlHttpRequest request to https://auth.qf.test/oauth/callback matched @@||auth.qf.test^$document,xmlhttprequest,important,category=compat (qf-compat-exceptions v2026.12.14.1)"
+    }
+  }
+]

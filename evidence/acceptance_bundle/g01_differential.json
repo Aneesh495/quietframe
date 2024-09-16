@@ -1,0 +1,15 @@
+{
+  "seed": 20261214,
+  "generated_rule_count": 250,
+  "generated_request_count": 2000,
+  "generated_pair_count": 500000,
+  "real_sample_rule_count": 29,
+  "real_sample_request_count": 500,
+  "quota_limit_tested": 180,
+  "quota_evicted_rules": 53,
+  "total_requests_checked": 2500,
+  "mismatches": 0,
+  "mismatch_samples": [],
+  "elapsed_ms": 86,
+  "passed": true
+}

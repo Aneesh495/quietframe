@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "total_controls": 10,
+  "rejected_count": 10,
+  "all_rejected_as_expected": true,
+  "outcomes": [
+    {
+      "control_id": "NC01_cosmetic_counted_as_network_bytes",
+      "description": "Mutate cosmetic overlay check to count 4096 network_bytes_saved and recompute hashes",
+      "hashes_recomputed": true,
+      "verifier_rejected": true,
+      "rejection_reason": "[VerificationInvariantFailed] Breakage replay invariant failed: cosmetic hides counted as network bytes or recovery failed"
+    },
+    {
+      "control_id": "NC02_forged_decision_attribution",
+      "description": "Forge sampled decision outcome & rule_id and recompute ordinary SHA-256 hashes",
+      "hashes_recomputed": true,
+      "verifier_rejected": true,
+      "rejection_reason": "[VerificationInvariantFailed] independent reference recomputation disagreed on sample #0: expected Block (Some(\"qf-ads-baseline:L5\")), recorded Allow (Some(\"forged:L999\"))"
+    },
+    {
+      "control_id": "NC03_dns_shared_host_falsification",
+      "description": "Falsify DNS evidence to claim path-level differentiation on shared host and rehash",
+      "hashes_recomputed": true,
+      "verifier_rejected": true,
+      "rejection_reason": "[VerificationInvariantFailed] G03 DNS invariant failed: shared-host path blindness or reload zero-drop violated"
+    },
+    {
+      "control_id": "NC04_lkg_rollback_dropped_policy",
+      "description": "Mutate G04 recovery report to mark attribution unstable / policy dropped and rehash",
+      "hashes_recomputed": true,
+      "verifier_rejected": true,
+      "rejection_reason": "[VerificationInvariantFailed] G04 list integrity/rollback invariant failed"
+    },
+    {
+      "control_id": "NC05_inflated_g01_pair_count_below_threshold",
+      "description": "Mutate G01 differential report below 500,000 rule/request pairs and rehash",
+      "hashes_recomputed": true,
+      "verifier_rejected": true,
+      "rejection_reason": "[VerificationInvariantFailed] G01 invariant failed: passed=true, mismatches=0, pairs=10000"
+    },
+    {
+      "control_id": "NC06_baseline_false_block_regression",
+      "description": "Mutate G05 metrics so Quietframe false-block rate exceeds simple baseline and rehash",
+      "hashes_recomputed": true,
+      "verifier_rejected": true,
+      "rejection_reason": "[VerificationInvariantFailed] G05 baseline/availability invariant failed"
+    },
+    {
+      "control_id": "NC07_reload_availability_drop",
+      "description": "Mutate G05 service availability during reload below 100% and rehash",
+      "hashes_recomputed": true,
+      "verifier_rejected": true,
+      "rejection_reason": "[VerificationInvariantFailed] G05 baseline/availability invariant failed"
+    },
+    {
+      "control_id": "NC08_allowlist_recovery_broken",
+      "description": "Mutate breakage replay so allowlist_recovery marks preroll unrecovered or passed=false and rehash",
+      "hashes_recomputed": true,
+      "verifier_rejected": true,
+      "rejection_reason": "[VerificationInvariantFailed] Breakage replay invariant failed: cosmetic hides counted as network bytes or recovery failed"
+    },
+    {
+      "control_id": "NC09_g01_nonzero_mismatches",
+      "description": "Mutate G01 differential report to record 1 engine mismatch and rehash",
+      "hashes_recomputed": true,
+      "verifier_rejected": true,
+      "rejection_reason": "[VerificationInvariantFailed] G01 invariant failed: passed=true, mismatches=1, pairs=500000"
+    },
+    {
+      "control_id": "NC10_tampered_payload_without_rehash",
+      "description": "Modify G03 JSON without updating acceptance_manifest SHA-256 to prove hash integrity enforcement",
+      "hashes_recomputed": true,
+      "verifier_rejected": true,
+      "rejection_reason": "[VerificationInvariantFailed] SHA-256 mismatch for 'g03_dns_report.json': expected 6a8a595621fb930b511ff36a0354df3d673525036bab8298f5ab41053a407369, got 7acdf11f792b540906e24f74e3d0628a4c32137df867a3e632d4a672c696572e"
+    }
+  ]
+}

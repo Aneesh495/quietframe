@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "platform": "chromium_mv3",
+      "surface": "static_banner_image",
+      "support": "supported",
+      "mechanism": "DNR / webRequest image block + CSS slot collapse",
+      "boundary_reason": "Requires host permissions; collapses container via isolated content script",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "firefox_web_ext",
+      "surface": "static_banner_image",
+      "support": "supported",
+      "mechanism": "DNR / webRequest image block + CSS slot collapse",
+      "boundary_reason": "Requires host permissions; collapses container via isolated content script",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "safari_content_blocker",
+      "surface": "static_banner_image",
+      "support": "unverified_host_environment",
+      "mechanism": "Safari Content Blocker JSON trigger/action",
+      "boundary_reason": "JSON payload compiled and validated; native .appex build requires full Xcode.app (absent on CommandLineTools host)",
+      "verified_in_ci_or_local": false
+    },
+    {
+      "platform": "chromium_mv3",
+      "surface": "animated_gif_creative",
+      "support": "supported",
+      "mechanism": "DNR / webRequest image block + CSS slot collapse",
+      "boundary_reason": "Blocked by URL/resourceType=image before GIF decode",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "firefox_web_ext",
+      "surface": "animated_gif_creative",
+      "support": "supported",
+      "mechanism": "DNR / webRequest image block + CSS slot collapse",
+      "boundary_reason": "Blocked by URL/resourceType=image before GIF decode",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "safari_content_blocker",
+      "surface": "animated_gif_creative",
+      "support": "unverified_host_environment",
+      "mechanism": "Safari Content Blocker JSON trigger/action",
+      "boundary_reason": "JSON payload compiled and validated; native .appex build requires full Xcode.app (absent on CommandLineTools host)",
+      "verified_in_ci_or_local": false
+    },
+    {
+      "platform": "chromium_mv3",
+      "surface": "intrusive_page_overlay",
+      "support": "supported",
+      "mechanism": "Rewrite-free standard CSS display:none in isolated content script",
+      "boundary_reason": "Pure CSS selectors only; procedural :has-text or scriptlets are excluded",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "firefox_web_ext",
+      "surface": "intrusive_page_overlay",
+      "support": "supported",
+      "mechanism": "Rewrite-free standard CSS display:none in isolated content script",
+      "boundary_reason": "Pure CSS selectors only; procedural :has-text or scriptlets are excluded",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "safari_content_blocker",
+      "surface": "intrusive_page_overlay",
+      "support": "unverified_host_environment",
+      "mechanism": "Safari Content Blocker JSON trigger/action",
+      "boundary_reason": "JSON payload compiled and validated; native .appex build requires full Xcode.app (absent on CommandLineTools host)",
+      "verified_in_ci_or_local": false
+    },
+    {
+      "platform": "chromium_mv3",
+      "surface": "third_party_tracker",
+      "support": "supported",
+      "mechanism": "DNR / webRequest domainType=thirdParty script/xhr/ping/image block",
+      "boundary_reason": "Evaluates initiator and nested frame ancestry against eTLD+1",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "firefox_web_ext",
+      "surface": "third_party_tracker",
+      "support": "supported",
+      "mechanism": "DNR / webRequest domainType=thirdParty script/xhr/ping/image block",
+      "boundary_reason": "Evaluates initiator and nested frame ancestry against eTLD+1",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "safari_content_blocker",
+      "surface": "third_party_tracker",
+      "support": "unverified_host_environment",
+      "mechanism": "Safari Content Blocker JSON trigger/action",
+      "boundary_reason": "JSON payload compiled and validated; native .appex build requires full Xcode.app (absent on CommandLineTools host)",
+      "verified_in_ci_or_local": false
+    },
+    {
+      "platform": "chromium_mv3",
+      "surface": "nested_frame_creative",
+      "support": "supported",
+      "mechanism": "DNR / webRequest sub_frame block + frame CSS isolation",
+      "boundary_reason": "Subdocument URL + ancestor host constraints determine match",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "firefox_web_ext",
+      "surface": "nested_frame_creative",
+      "support": "supported",
+      "mechanism": "DNR / webRequest sub_frame block + frame CSS isolation",
+      "boundary_reason": "Subdocument URL + ancestor host constraints determine match",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "safari_content_blocker",
+      "surface": "nested_frame_creative",
+      "support": "unverified_host_environment",
+      "mechanism": "Safari Content Blocker JSON trigger/action",
+      "boundary_reason": "JSON payload compiled and validated; native .appex build requires full Xcode.app (absent on CommandLineTools host)",
+      "verified_in_ci_or_local": false
+    },
+    {
+      "platform": "chromium_mv3",
+      "surface": "popup_interruption",
+      "support": "supported",
+      "mechanism": "Popup listener + main_frame window.open interruption",
+      "boundary_reason": "Requires tabs/webNavigation permission in extension manifest",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "firefox_web_ext",
+      "surface": "popup_interruption",
+      "support": "supported",
+      "mechanism": "Popup listener + main_frame window.open interruption",
+      "boundary_reason": "Requires tabs/webNavigation permission in extension manifest",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "safari_content_blocker",
+      "surface": "popup_interruption",
+      "support": "unverified_host_environment",
+      "mechanism": "Safari Content Blocker JSON trigger/action",
+      "boundary_reason": "JSON payload compiled and validated; native .appex build requires full Xcode.app (absent on CommandLineTools host)",
+      "verified_in_ci_or_local": false
+    },
+    {
+      "platform": "chromium_mv3",
+      "surface": "separately_addressed_video_ad",
+      "support": "supported",
+      "mechanism": "DNR / webRequest media/xhr block by URL path or ad host",
+      "boundary_reason": "Works when ad stream/manifest uses distinct URL or path from primary content",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "firefox_web_ext",
+      "surface": "separately_addressed_video_ad",
+      "support": "supported",
+      "mechanism": "DNR / webRequest media/xhr block by URL path or ad host",
+      "boundary_reason": "Works when ad stream/manifest uses distinct URL or path from primary content",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "safari_content_blocker",
+      "surface": "separately_addressed_video_ad",
+      "support": "unverified_host_environment",
+      "mechanism": "Safari Content Blocker JSON trigger/action",
+      "boundary_reason": "JSON payload compiled and validated; native .appex build requires full Xcode.app (absent on CommandLineTools host)",
+      "verified_in_ci_or_local": false
+    },
+    {
+      "platform": "chromium_mv3",
+      "surface": "protective_malicious_redirect",
+      "support": "supported",
+      "mechanism": "Opt-in local decision tree warning page redirect",
+      "boundary_reason": "Uses signed inert reputation feeds; query strings stay private locally",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "firefox_web_ext",
+      "surface": "protective_malicious_redirect",
+      "support": "supported",
+      "mechanism": "Opt-in local decision tree warning page redirect",
+      "boundary_reason": "Uses signed inert reputation feeds; query strings stay private locally",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "safari_content_blocker",
+      "surface": "protective_malicious_redirect",
+      "support": "unverified_host_environment",
+      "mechanism": "Safari Content Blocker JSON trigger/action",
+      "boundary_reason": "JSON payload compiled and validated; native .appex build requires full Xcode.app (absent on CommandLineTools host)",
+      "verified_in_ci_or_local": false
+    },
+    {
+      "platform": "chromium_mv3",
+      "surface": "mixed_first_party_video_stream",
+      "support": "unfilterable_by_boundary",
+      "mechanism": "None (rewrite-free policy boundary)",
+      "boundary_reason": "Server-stitched or same-URL first-party video segments cannot be distinguished without stream manifest rewriting",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "chromium_mv3",
+      "surface": "opaque_native_app_traffic",
+      "support": "unfilterable_by_boundary",
+      "mechanism": "Outside browser extension visibility",
+      "boundary_reason": "Browser extensions only observe requests inside browser contexts",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "firefox_web_ext",
+      "surface": "mixed_first_party_video_stream",
+      "support": "unfilterable_by_boundary",
+      "mechanism": "None (rewrite-free policy boundary)",
+      "boundary_reason": "Server-stitched or same-URL first-party video segments cannot be distinguished without stream manifest rewriting",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "firefox_web_ext",
+      "surface": "opaque_native_app_traffic",
+      "support": "unfilterable_by_boundary",
+      "mechanism": "Outside browser extension visibility",
+      "boundary_reason": "Browser extensions only observe requests inside browser contexts",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "safari_content_blocker",
+      "surface": "mixed_first_party_video_stream",
+      "support": "unfilterable_by_boundary",
+      "mechanism": "None (rewrite-free policy boundary)",
+      "boundary_reason": "Server-stitched or same-URL first-party video segments cannot be distinguished without stream manifest rewriting",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "safari_content_blocker",
+      "surface": "opaque_native_app_traffic",
+      "support": "unfilterable_by_boundary",
+      "mechanism": "Outside browser extension visibility",
+      "boundary_reason": "Browser extensions only observe requests inside browser contexts",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "local_dns",
+      "surface": "static_banner_image",
+      "support": "partial_host_only",
+      "mechanism": "RFC 1035 NXDOMAIN / 0.0.0.0 policy response",
+      "boundary_reason": "Blocks only when ad image uses a dedicated ad hostname",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "local_dns",
+      "surface": "third_party_tracker",
+      "support": "partial_host_only",
+      "mechanism": "RFC 1035 NXDOMAIN / 0.0.0.0 policy response",
+      "boundary_reason": "Blocks tracker domains system-wide for participating resolvers",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "local_dns",
+      "surface": "separately_addressed_video_ad",
+      "support": "partial_host_only",
+      "mechanism": "RFC 1035 NXDOMAIN / 0.0.0.0 policy response",
+      "boundary_reason": "Cannot separate /ads/ from /media/ on a shared host; blocks whole host or allows whole host",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "local_dns",
+      "surface": "intrusive_page_overlay",
+      "support": "unfilterable_by_boundary",
+      "mechanism": "RFC 1035 NXDOMAIN / 0.0.0.0 policy response",
+      "boundary_reason": "DNS has no DOM or CSS visibility",
+      "verified_in_ci_or_local": true
+    },
+    {
+      "platform": "local_dns",
+      "surface": "opaque_native_app_traffic",
+      "support": "partial_host_only",
+      "mechanism": "RFC 1035 NXDOMAIN / 0.0.0.0 policy response",
+      "boundary_reason": "Handles resolvable hostnames across participating apps; cannot inspect TLS payloads or hardcoded IPs",
+      "verified_in_ci_or_local": true
+    }
+  ]
+}

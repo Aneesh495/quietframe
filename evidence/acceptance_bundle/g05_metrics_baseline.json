@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "benchmark_rule_count": 3029,
+  "compiler_iterations": 25,
+  "compiler_p50_micros": 14817,
+  "compiler_p95_micros": 17386,
+  "compiler_p99_micros": 20555,
+  "eval_requests_per_sec": 88003.07148320091,
+  "compiled_ir_bytes": 1872846,
+  "page_request_delta_pct": 50.0,
+  "service_availability_during_reload_pct": 100.0,
+  "quietframe_overall_false_block_rate": 0.0,
+  "quietframe_overall_miss_rate": 0.1,
+  "baseline_overall_false_block_rate": 0.0,
+  "baseline_overall_miss_rate": 0.2,
+  "by_resource_type": [
+    {
+      "resource_type": "subdocument",
+      "total_samples": 20,
+      "quietframe_false_blocks": 0,
+      "quietframe_misses": 0,
+      "baseline_false_blocks": 0,
+      "baseline_misses": 0,
+      "quietframe_false_block_rate": 0.0,
+      "quietframe_miss_rate": 0.0,
+      "baseline_false_block_rate": 0.0,
+      "baseline_miss_rate": 0.0
+    },
+    {
+      "resource_type": "script",
+      "total_samples": 20,
+      "quietframe_false_blocks": 0,
+      "quietframe_misses": 0,
+      "baseline_false_blocks": 0,
+      "baseline_misses": 0,
+      "quietframe_false_block_rate": 0.0,
+      "quietframe_miss_rate": 0.0,
+      "baseline_false_block_rate": 0.0,
+      "baseline_miss_rate": 0.0
+    },
+    {
+      "resource_type": "image",
+      "total_samples": 60,
+      "quietframe_false_blocks": 0,
+      "quietframe_misses": 10,
+      "baseline_false_blocks": 0,
+      "baseline_misses": 10,
+      "quietframe_false_block_rate": 0.0,
+      "quietframe_miss_rate": 0.16666666666666666,
+      "baseline_false_block_rate": 0.0,
+      "baseline_miss_rate": 0.16666666666666666
+    },
+    {
+      "resource_type": "xml_http_request",
+      "total_samples": 40,
+      "quietframe_false_blocks": 0,
+      "quietframe_misses": 10,
+      "baseline_false_blocks": 0,
+      "baseline_misses": 10,
+      "quietframe_false_block_rate": 0.0,
+      "quietframe_miss_rate": 0.25,
+      "baseline_false_block_rate": 0.0,
+      "baseline_miss_rate": 0.25
+    },
+    {
+      "resource_type": "media",
+      "total_samples": 40,
+      "quietframe_false_blocks": 0,
+      "quietframe_misses": 0,
+      "baseline_false_blocks": 0,
+      "baseline_misses": 20,
+      "quietframe_false_block_rate": 0.0,
+      "quietframe_miss_rate": 0.0,
+      "baseline_false_block_rate": 0.0,
+      "baseline_miss_rate": 0.5
+    },
+    {
+      "resource_type": "popup",
+      "total_samples": 20,
+      "quietframe_false_blocks": 0,
+      "quietframe_misses": 0,
+      "baseline_false_blocks": 0,
+      "baseline_misses": 0,
+      "quietframe_false_block_rate": 0.0,
+      "quietframe_miss_rate": 0.0,
+      "baseline_false_block_rate": 0.0,
+      "baseline_miss_rate": 0.0
+    }
+  ],
+  "browser_limits": [
+    {
+      "platform": "chromium_mv3",
+      "rule_limit": 30000,
+      "translated_rules": 3029,
+      "evicted_rules": 0,
+      "unsupported_rules": 0
+    },
+    {
+      "platform": "firefox_webext",
+      "rule_limit": 150000,
+      "translated_rules": 3029,
+      "evicted_rules": 0,
+      "unsupported_rules": 0
+    },
+    {
+      "platform": "safari_content_blocker",
+      "rule_limit": 50000,
+      "translated_rules": 3034,
+      "evicted_rules": 0,
+      "unsupported_rules": 0
+    }
+  ]
+}

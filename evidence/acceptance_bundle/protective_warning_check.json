@@ -1,0 +1,53 @@
+{
+  "outcome": "warn_interstitial",
+  "redacted_url": "https://malvertising-sim.qf.test",
+  "resource_type": "document",
+  "matched_list_entry": "qf-rep:malvertising-01",
+  "expected_side_effect": "shows_protective_interstitial",
+  "safe_undo": {
+    "action_label": "Dismiss warning and allow malvertising-sim.qf.test for 15 minutes",
+    "override_to_apply": {
+      "kind": "temporary_site",
+      "host": "malvertising-sim.qf.test",
+      "allow": true,
+      "expires_at_unix": 1765001000,
+      "category": "protective_warn",
+      "reason": "protective warning safe undo"
+    },
+    "cli_command": "quietframe allow-temp --host malvertising-sim.qf.test --ttl 900"
+  },
+  "telemetry_recorded": false,
+  "decision_tree": [
+    {
+      "node_id": "N1_OPT_IN",
+      "question": "Is protective warning opt-in enabled?",
+      "branch_taken": "true",
+      "detail": "User opted into local protective warning evaluation."
+    },
+    {
+      "node_id": "N2_FIXTURE_SCOPE",
+      "question": "Is target within controlled inert fixture scope?",
+      "branch_taken": "true",
+      "detail": "Target belongs to controlled local .qf.test fixture."
+    },
+    {
+      "node_id": "N3_SIGNED_FEED",
+      "question": "Does host match verified Ed25519 reputation feed?",
+      "branch_taken": "matched",
+      "detail": "Matched qf-rep:malvertising-01 (MaliciousAdRedirect, severity 9)"
+    },
+    {
+      "node_id": "N4_HOMOGLYPH_IDNA",
+      "question": "Does host exhibit punycode or mixed-script risk?",
+      "branch_taken": "false",
+      "detail": "Pure ASCII host labels."
+    },
+    {
+      "node_id": "N5_REDIRECT_CHAIN",
+      "question": "Is redirect chain depth >= 2 hops?",
+      "branch_taken": "true",
+      "detail": "Observed 2 redirect hop(s)."
+    }
+  ],
+  "explanation": "Local protective warning triggered for malvertising-sim.qf.test (qf-rep:malvertising-01)"
+}

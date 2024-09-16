@@ -1,0 +1,98 @@
+{
+  "browser_before_allowlist": {
+    "feature_media": {
+      "action": "allow",
+      "category": "compatibility",
+      "expected_side_effect": "preserves_legitimate_playback",
+      "explanation": "Allow Media request to https://shared-media.qf.test/media/feature.mp4 matched @@||shared-media.qf.test/media/$media,xmlhttprequest,important,category=compat (qf-compat-exceptions v2026.12.14.1)",
+      "list_id": "qf-compat-exceptions",
+      "list_version": "2026.12.14.1",
+      "matched_pattern": "@@||shared-media.qf.test/media/$media,xmlhttprequest,important,category=compat",
+      "override_applied": null,
+      "precedence": "important_exception",
+      "resource_type": "media",
+      "rule_id": "qf-compat-exceptions:L8",
+      "safe_undo": null
+    },
+    "preroll_ad": {
+      "action": "block",
+      "category": "video_ads",
+      "expected_side_effect": "blocks_subresource_request",
+      "explanation": "Block Media request to https://shared-media.qf.test/ads/preroll-ad.mp4 matched ||shared-media.qf.test/ads/$media,xmlhttprequest,category=video_ads (qf-video-ads-baseline v2026.12.14.1)",
+      "list_id": "qf-video-ads-baseline",
+      "list_version": "2026.12.14.1",
+      "matched_pattern": "||shared-media.qf.test/ads/$media,xmlhttprequest,category=video_ads",
+      "override_applied": null,
+      "precedence": "standard_block",
+      "resource_type": "media",
+      "rule_id": "qf-video-ads-baseline:L6",
+      "safe_undo": {
+        "action_label": "Temporarily allow watch.qf.test for 15 minutes",
+        "cli_command": "quietframe allow-temp --host watch.qf.test --ttl 900",
+        "override_to_apply": {
+          "allow": true,
+          "category": "video_ads",
+          "expires_at_unix": 1797882434,
+          "host": "watch.qf.test",
+          "kind": "temporary_site",
+          "reason": "user safe undo"
+        }
+      }
+    }
+  },
+  "browser_with_temporary_allowlist": {
+    "feature_media": {
+      "action": "allow",
+      "category": "compatibility",
+      "expected_side_effect": "preserves_legitimate_playback",
+      "explanation": "Allow Media request to https://shared-media.qf.test/media/feature.mp4 matched @@||shared-media.qf.test/media/$media,xmlhttprequest,important,category=compat (qf-compat-exceptions v2026.12.14.1)",
+      "list_id": "qf-compat-exceptions",
+      "list_version": "2026.12.14.1",
+      "matched_pattern": "@@||shared-media.qf.test/media/$media,xmlhttprequest,important,category=compat",
+      "override_applied": null,
+      "precedence": "important_exception",
+      "resource_type": "media",
+      "rule_id": "qf-compat-exceptions:L8",
+      "safe_undo": null
+    },
+    "preroll_ad": {
+      "action": "allow",
+      "category": "video_ads",
+      "expected_side_effect": "preserves_legitimate_playback",
+      "explanation": "allowed Media request to shared-media.qf.test because temporary site override on watch.qf.test (shared-host temporary allowlist demo)",
+      "list_id": "qf-video-ads-baseline",
+      "list_version": "2026.12.14.1",
+      "matched_pattern": "||shared-media.qf.test/ads/$media,xmlhttprequest,category=video_ads",
+      "override_applied": "temporary site override on watch.qf.test (shared-host temporary allowlist demo)",
+      "precedence": "temporary_site_override",
+      "resource_type": "media",
+      "rule_id": "qf-video-ads-baseline:L6",
+      "safe_undo": null
+    }
+  },
+  "demo": "shared_video_host_dns_vs_browser",
+  "dns_decision": {
+    "action": "allow_host",
+    "block_mode": null,
+    "explanation": "DNS allowed shared-media.qf.test because only path-scoped rules exist (||shared-media.qf.test/ads/$media,xmlhttprequest,category=video_ads); DNS sees only the hostname and leaves path differentiation to browser adapters.",
+    "from_cache": false,
+    "list_id": null,
+    "matched_rule_id": null,
+    "policy_sha256": "96fad79e55cf1baa5ca6be94d7518c86e74a8842b9c0809972014c2a776a5ec0",
+    "query_host": "shared-media.qf.test",
+    "shared_host_limitation": {
+      "dns_can_differentiate_paths": false,
+      "explanation": "Host shared-media.qf.test has path-level rules (ad: 1, allow: 1). DNS protocol RFC 1035 exposes only the hostname without HTTP URL paths, so DNS cannot block ads without also blocking co-hosted content.",
+      "has_path_level_rules_for_host": true,
+      "path_level_ad_rules": [
+        "||shared-media.qf.test/ads/$media,xmlhttprequest,category=video_ads"
+      ],
+      "path_level_allow_rules": [
+        "@@||shared-media.qf.test/media/$media,xmlhttprequest,important,category=compat"
+      ]
+    },
+    "ttl_secs": 60
+  },
+  "dns_rcode": "NoError",
+  "shared_host": "shared-media.qf.test"
+}

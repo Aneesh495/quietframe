@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "packages_verified": [
+    "dist_pkg/quietframe-chromium-mv3.zip",
+    "dist_pkg/quietframe-firefox-webext.xpi",
+    "dist_pkg/quietframe-safari-cb.json"
+  ],
+  "chromium_live_replay_passed": true,
+  "firefox_live_replay_passed": true,
+  "safari_status": "compiled_json_unverified_runtime_no_xcode",
+  "unsupported_insertion_case": {
+    "stitched": "unfilterable_allowed",
+    "procVisible": true
+  },
+  "passed": true
+}
