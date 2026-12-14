@@ -1,8 +1,11 @@
 //! Filter dialect lexer, typed AST, rewrite-free cosmetic validator, and canonical serializer.
 
+pub mod abp_compat;
 pub mod ast;
+pub mod ast_diff;
 pub mod css;
 pub mod lexer;
+pub mod linter;
 pub mod parser;
 pub mod serializer;
 
