@@ -1,9 +1,12 @@
 //! Opt-in protective warning classifier with signed inert reputation feeds,
 //! query-private redaction, telemetry opt-out controls, and transparent local decision tree.
 
+pub mod audit_trail;
 pub mod decision_tree;
 pub mod feed;
 pub mod privacy;
+pub mod redirect_graph;
+pub mod scorer;
 
 pub use decision_tree::{
     evaluate_protective_warning, DecisionOutcome, DecisionTreeStep, ProtectiveDecision,
