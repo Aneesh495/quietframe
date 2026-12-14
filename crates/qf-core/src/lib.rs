@@ -2,6 +2,7 @@
 
 pub mod audit_log;
 pub mod config;
+pub mod confusables;
 pub mod crypto;
 pub mod error;
 pub mod idna;
