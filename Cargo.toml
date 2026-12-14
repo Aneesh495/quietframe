@@ -5,6 +5,11 @@ members = [
     "crates/qf-dialect",
     "crates/qf-lists",
     "crates/qf-compiler",
+    "crates/qf-reference",
+    "crates/qf-adapters",
+    "crates/qf-dns",
+    "crates/qf-reputation",
+    "crates/qf-lab",
 ]
 
 [workspace.package]
