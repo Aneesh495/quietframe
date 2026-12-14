@@ -1,6 +1,7 @@
 //! Local optional RFC 1035 DNS policy service with TTL/skew-guarded cache,
 //! atomic hot-reload, and explicit same-host ad/content limitation explanations.
 
+pub mod acl_policy;
 pub mod cache;
 pub mod doh;
 pub mod edns_codec;
@@ -9,6 +10,7 @@ pub mod packet;
 pub mod policy;
 pub mod rpz_export;
 pub mod server;
+pub mod tcp_pool;
 pub mod wire_fuzz;
 pub mod zone_engine;
 
