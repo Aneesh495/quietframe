@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quietframe Policy Console and Breakage Lab</title>
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Quietframe</strong>
+      <span class="subtitle">Portable Policy Compiler, DNS Adapter, and Breakage Lab</span>
+    </div>
+    <div class="status-pill" id="global-status">Loading policy status...</div>
+  </header>
+
+  <nav class="tabs" aria-label="Console Views">
+    <button class="tab-btn active" data-tab="policy">Policy &amp; Overrides</button>
+    <button class="tab-btn" data-tab="lists-dns">Lists &amp; DNS Comparator</button>
+    <button class="tab-btn" data-tab="lab-rep">Breakage Lab &amp; Protective Warning</button>
+    <button class="tab-btn" data-tab="matrix">Platform &amp; Media Matrix</button>
+  </nav>
+
+  <main class="container">
+    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+    <section id="tab-policy" class="tab-panel active"></section>
+    <section id="tab-lists-dns" class="tab-panel"></section>
+    <section id="tab-lab-rep" class="tab-panel"></section>
+    <section id="tab-matrix" class="tab-panel"></section>
+  </main>
+
+  <script type="module" src="/web/dist/main.js"></script>
+</body>
+</html>
