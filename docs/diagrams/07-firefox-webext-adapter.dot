@@ -1,0 +1,15 @@
+digraph G {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#0f172a", fontcolor="#f8fafc", color="#fbbf24", fontname="Helvetica"];
+  edge [color="#64748b", fontname="Helvetica", fontsize=10];
+
+  ir [label="CompiledPolicy IR"];
+  ff [label="firefox_rules.json\n(Network + Cosmetic + Quota)"];
+  wr [label="webRequest.onBeforeRequest\n(blocking listener)"];
+  nav [label="webNavigation Popup Guard"];
+  cos [label="Isolated cosmetic_content.js\n(display:none + a11y recovery)"];
+
+  ir -> ff -> wr;
+  ff -> cos;
+  wr -> nav;
+}

@@ -1,0 +1,23 @@
+digraph G {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#0f172a", fontcolor="#f8fafc", color="#fbbf24", fontname="Helvetica"];
+  edge [color="#64748b", fontname="Helvetica", fontsize=10];
+
+  n1 [label="N1: Protective Warning Opt-In Enabled?"];
+  n2 [label="N2: Controlled Inert .qf.test Scope?"];
+  n3 [label="N3: Signed Ed25519 Reputation Feed Match?"];
+  n4 [label="N4: Punycode / Mixed-Script Homoglyph Risk?"];
+  n5 [label="N5: Redirect Chain >= 2 Hops?"];
+  warn [label="WarnInterstitial + SafeUndoRecipe\n(Query Strings Redacted, Telemetry Off)"];
+  noop [label="NoOperation / SafeAllow"];
+
+  n1 -> n2 [label="true"];
+  n1 -> noop [label="false (default)"];
+  n2 -> n3 [label="true"];
+  n2 -> noop [label="false"];
+  n3 -> warn [label="matched"];
+  n3 -> n4 [label="no_match"];
+  n4 -> n5;
+  n5 -> warn [label="homoglyph && multi_hop"];
+  n5 -> noop [label="else"];
+}

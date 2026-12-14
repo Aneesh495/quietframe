@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#0f172a", fontcolor="#f8fafc", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#64748b", fontname="Helvetica", fontsize=10];
+
+  in [label="Incoming SignedListPackage"];
+  chk [label="Verify Schema + SHA-256 +\nEd25519 Signature + Expiry"];
+  stage [label="TempDirGuard Staging\nWrite + fsync"];
+  promote [label="Backup Active -> LKG\nAtomic Rename -> Active"];
+  keep [label="Reject Update\nPreserve Active Policy & Attribution"];
+  recover [label="Corrupt Active Cache?\nAuto-Restore LKG Snapshot"];
+
+  in -> chk;
+  chk -> stage [label="Valid"];
+  chk -> keep [label="Expired / Bad Sig / Digest Error"];
+  stage -> promote [label="Write Complete"];
+  stage -> keep [label="Mid-Write Interruption"];
+  promote -> recover [label="On Next Load"];
+}

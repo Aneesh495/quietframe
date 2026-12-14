@@ -1,0 +1,15 @@
+digraph G {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#1e293b", fontcolor="#f8fafc", color="#34d399", fontname="Helvetica"];
+  edge [color="#94a3b8", fontname="Helvetica", fontsize=10];
+
+  page [label="Synthetic Lab Page\n(Banners, GIFs, Overlays, Trackers, Video)"];
+  net [label="Network Request Blocking\nCounts requests_blocked + bytes_blocked"];
+  cos [label="Cosmetic CSS Slot Hiding\nCounts cosmetic_elements_hidden ONLY (0 bytes)"];
+  allow [label="Temporary Allowlist Installed\nRemoves CSS + Runs A11y Recovery Check"];
+  rep [label="BreakageReplayReport\nEnforces cosmetic_never_counted_as_bytes == true"];
+
+  page -> net -> rep;
+  page -> cos -> rep;
+  cos -> allow -> rep;
+}

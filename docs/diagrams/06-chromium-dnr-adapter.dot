@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#1e293b", fontcolor="#f8fafc", color="#38bdf8", fontname="Helvetica"];
+  edge [color="#94a3b8", fontname="Helvetica", fontsize=10];
+
+  ir [label="CompiledPolicy IR"];
+  dnr [label="translate_to_chromium_dnr\nPriority: 400 / 300 / 200 / 100"];
+  static [label="ruleset_main.json\n(Static DNR Quota Enforced)"];
+  dyn [label="Dynamic Rules API\n(Temporary Allowlists TTL Priority 1000)"];
+  evict [label="ChromiumTranslationDiagnostic\n(Quota Evicted / Non-ASCII RE2)"];
+  sw [label="MV3 service_worker.js\nwebNavigation Popup + Attribution"];
+
+  ir -> dnr;
+  dnr -> static [label="Within Quota"];
+  dnr -> evict [label="Exceeds Quota / Unsupported"];
+  dyn -> sw;
+  static -> sw;
+}

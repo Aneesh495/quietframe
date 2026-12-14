@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#0f172a", fontcolor="#f8fafc", color="#34d399", fontname="Helvetica"];
+  edge [color="#64748b", fontname="Helvetica", fontsize=10];
+
+  req [label="Canonical RequestContext\n(URL, Initiator, Ancestors, ResourceType)"];
+  trie [label="Reversed-Label DomainTrie\nO(labels) suffix lookup"];
+  ac [label="Aho-Corasick Automaton\nSingle-pass literal token prefilter"];
+  unidx [label="Unindexed Rule Bucket\n(Short globs / anchorless regexes)"];
+  nfa [label="Bounded Thompson-NFA VM\nHard cap: max_states & max_steps"];
+  trace [label="DecisionTrace\n(Action, Rule ID, List, Side Effect, Safe Undo)"];
+
+  req -> trie;
+  req -> ac;
+  req -> unidx;
+  trie -> nfa [label="Candidate IDs"];
+  ac -> nfa [label="Candidate IDs"];
+  unidx -> nfa;
+  nfa -> trace [label="Precedence Winner"];
+}
