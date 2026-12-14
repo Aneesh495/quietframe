@@ -6,6 +6,7 @@ pub mod e2e_ingest;
 pub mod gates;
 pub mod matrix_audit;
 pub mod neg_controls;
+pub mod replay_fuzz;
 pub mod report_render;
 pub mod soak;
 pub mod verifier;
