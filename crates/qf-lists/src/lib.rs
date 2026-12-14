@@ -3,7 +3,9 @@
 pub mod builtin;
 pub mod diff;
 pub mod manifest;
+pub mod provenance;
 pub mod store;
+pub mod updater;
 
 pub use builtin::{builtin_trust_anchor, default_builtin_lists, BuiltinListBundle};
 pub use diff::{compute_list_diff, ListDiff};
