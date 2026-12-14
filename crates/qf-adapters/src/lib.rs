@@ -4,6 +4,7 @@
 pub mod chrome_crx;
 pub mod chromium_dnr;
 pub mod chromium_splitter;
+pub mod dnr_optimizer;
 pub mod firefox_ext;
 pub mod firefox_manifest;
 pub mod matrix;
@@ -11,6 +12,7 @@ pub mod packager;
 pub mod safari_cb;
 pub mod safari_project;
 pub mod safari_validator;
+pub mod webext_packager;
 
 pub use chromium_dnr::{translate_to_chromium_dnr, ChromiumDnrBundle, DnrRule};
 pub use firefox_ext::{translate_to_firefox_bundle, FirefoxRuleBundle};
