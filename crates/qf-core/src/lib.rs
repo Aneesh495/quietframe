@@ -1,6 +1,8 @@
 //! Core types, canonicalization, trust cryptography, and configuration contracts for Quietframe.
 
 pub mod audit_log;
+pub mod base64_pem;
+pub mod canonical_json;
 pub mod config;
 pub mod confusables;
 pub mod crypto;
