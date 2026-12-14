@@ -1,0 +1,17 @@
+//! Local optional RFC 1035 DNS policy service with TTL/skew-guarded cache,
+//! atomic hot-reload, and explicit same-host ad/content limitation explanations.
+
+pub mod cache;
+pub mod packet;
+pub mod policy;
+pub mod server;
+
+pub use cache::{CacheStats, DnsCacheEntry, DnsPolicyCache};
+pub use packet::{
+    build_a_response, build_aaaa_response, build_nxdomain_response, build_zero_ip_response,
+    DnsHeader, DnsMessage, DnsQuestion, DnsRdata, DnsRecord, RecordType, ResponseCode,
+};
+pub use policy::{
+    DnsAction, DnsBlockMode, DnsDecision, DnsPolicyEngine, SharedHostLimitation,
+};
+pub use server::{DnsServerConfig, DnsServerHandle, DnsServerStats, LocalZoneRecord};
