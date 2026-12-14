@@ -2,8 +2,11 @@
 //! atomic hot-reload, and explicit same-host ad/content limitation explanations.
 
 pub mod cache;
+pub mod doh;
+pub mod forwarder;
 pub mod packet;
 pub mod policy;
+pub mod rpz_export;
 pub mod server;
 
 pub use cache::{CacheStats, DnsCacheEntry, DnsPolicyCache};
