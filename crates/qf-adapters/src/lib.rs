@@ -2,10 +2,13 @@
 //! Apple Safari Content Blockers, explicit platform/media capability matrix, and extension packager.
 
 pub mod chromium_dnr;
+pub mod chromium_splitter;
 pub mod firefox_ext;
+pub mod firefox_manifest;
 pub mod matrix;
 pub mod packager;
 pub mod safari_cb;
+pub mod safari_validator;
 
 pub use chromium_dnr::{translate_to_chromium_dnr, ChromiumDnrBundle, DnrRule};
 pub use firefox_ext::{translate_to_firefox_bundle, FirefoxRuleBundle};

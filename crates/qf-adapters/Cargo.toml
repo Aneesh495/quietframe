@@ -11,3 +11,6 @@ qf-compiler = { path = "../qf-compiler" }
 serde.workspace = true
 serde_json.workspace = true
 zip.workspace = true
+
+[dev-dependencies]
+qf-lists = { path = "../qf-lists" }
