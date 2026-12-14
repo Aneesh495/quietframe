@@ -9,4 +9,4 @@ pub mod interpreter;
 pub use baseline::{BaselineEngine, BaselineMetrics};
 pub use diff_harness::{run_g01_differential_suite, DifferentialReport, MismatchSample};
 pub use generator::{generate_corpus_pairs, GeneratedCorpus};
-pub use interpreter::{ReferenceInterpreter, ReferenceOutcome};
+pub use interpreter::{ReferenceInputList, ReferenceInterpreter, ReferenceOutcome};

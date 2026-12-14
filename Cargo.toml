@@ -10,6 +10,8 @@ members = [
     "crates/qf-dns",
     "crates/qf-reputation",
     "crates/qf-lab",
+    "crates/qf-verify",
+    "crates/qf-cli",
 ]
 
 [workspace.package]
