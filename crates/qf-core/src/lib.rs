@@ -1,10 +1,13 @@
 //! Core types, canonicalization, trust cryptography, and configuration contracts for Quietframe.
 
+pub mod audit_log;
 pub mod config;
 pub mod crypto;
 pub mod error;
 pub mod idna;
+pub mod metrics;
 pub mod psl;
+pub mod psl_extended;
 pub mod types;
 pub mod url;
 
