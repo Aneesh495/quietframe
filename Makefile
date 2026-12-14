@@ -27,7 +27,15 @@ doctor: build
 build:
 	@$(CARGO) build --workspace --release $(CARGO_FLAGS)
 	@if [ -f web/tsconfig.json ]; then "$(TSC)" -p web/tsconfig.json; fi
-	@if [ -f extensions/shared/tsconfig.json ]; then "$(TSC)" -p extensions/shared/tsconfig.json; fi
+	@if [ -f extensions/shared/tsconfig.json ]; then \
+		"$(TSC)" -p extensions/shared/tsconfig.json; \
+		cp extensions/shared/dist/cosmetic_content.js extensions/chromium/cosmetic_content.js; \
+		cp extensions/shared/dist/ui_shared.js extensions/chromium/ui_shared.js; \
+		cp extensions/shared/*.html extensions/chromium/; \
+		cp extensions/shared/dist/cosmetic_content.js extensions/firefox/cosmetic_content.js; \
+		cp extensions/shared/dist/ui_shared.js extensions/firefox/ui_shared.js; \
+		cp extensions/shared/*.html extensions/firefox/; \
+	fi
 
 test:
 	@$(CARGO) test --workspace $(CARGO_FLAGS)
