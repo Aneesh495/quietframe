@@ -1,0 +1,9 @@
+/target/
+**/node_modules/
+web/dist/
+extensions/*/dist/
+.tmp/
+*.log
+.DS_Store
+evidence/scratch/
+dist_pkg/
