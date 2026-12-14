@@ -1,0 +1,14 @@
+//! Local breakage laboratory, synthetic multi-class media fixtures,
+//! shared-host video+ad test site, reproducible breakage replay, and Axum control-plane server.
+
+pub mod fixtures;
+pub mod replay;
+pub mod server;
+
+pub use fixtures::{
+    animated_promo_gif, banner_static_svg, frame_creative_html, hero_photo_svg, lab_suite_html,
+    pixel_1x1_gif, popup_landing_html, shared_video_page_html, unsupported_stitched_html,
+    FixtureAsset,
+};
+pub use replay::{run_site_owner_breakage_replay, BreakageReplayReport, FixtureCheckResult};
+pub use server::{start_lab_server, LabServerHandle, LabState};
