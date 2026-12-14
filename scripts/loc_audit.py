@@ -4,8 +4,17 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-PROD_DIRS = [ROOT / "crates", ROOT / "web" / "src", ROOT / "extensions"]
-VALID_EXTS = {".rs", ".ts", ".js", ".css", ".html"}
+
+EXPLICIT_SOURCE_GLOBS = [
+    ("crates", "crates/*/src/**/*.rs"),
+    ("web", "web/src/**/*.ts"),
+    ("web", "web/index.html"),
+    ("web", "web/styles.css"),
+    ("extensions/shared", "extensions/shared/src/**/*.ts"),
+    ("extensions/shared", "extensions/shared/*.html"),
+    ("extensions/chromium", "extensions/chromium/service_worker.js"),
+    ("extensions/firefox", "extensions/firefox/background.js"),
+]
 
 
 def count_file(path: Path) -> tuple[int, int]:
@@ -31,21 +40,21 @@ def main() -> int:
     total_raw = 0
     total_sub = 0
     by_group: dict[str, int] = {}
-    for base in PROD_DIRS:
-        if not base.exists():
-            continue
-        for p in sorted(base.rglob("*")):
-            if not p.is_file() or p.suffix not in VALID_EXTS:
+    seen: set[Path] = set()
+
+    for default_group, pattern in EXPLICIT_SOURCE_GLOBS:
+        for p in sorted(ROOT.glob(pattern)):
+            if not p.is_file() or p in seen:
                 continue
-            if any(part in p.parts for part in ("tests", "dist", "node_modules", "rulesets", "fixtures")):
-                continue
+            seen.add(p)
             raw, sub = count_file(p)
             total_raw += raw
             total_sub += sub
             rel = p.relative_to(ROOT)
-            group = "/".join(rel.parts[:2])
+            group = "/".join(rel.parts[:2]) if rel.parts[0] == "crates" else default_group
             by_group[group] = by_group.get(group, 0) + sub
-    print("Production LOC breakdown (excluding tests/comments/blanks/docs/generated):")
+
+    print("Original production LOC breakdown (excluding tests/comments/blanks/docs/copied outputs):")
     for k, v in sorted(by_group.items()):
         print(f"  {k:28s}: {v:6d}")
     print(f"  TOTAL SUBSTANTIVE PROD      : {total_sub:6d} (raw non-test lines: {total_raw})")
