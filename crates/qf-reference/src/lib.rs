@@ -5,6 +5,8 @@ pub mod baseline;
 pub mod diff_harness;
 pub mod generator;
 pub mod interpreter;
+pub mod real_corpus;
+pub mod spec_checker;
 
 pub use baseline::{BaselineEngine, BaselineMetrics};
 pub use diff_harness::{run_g01_differential_suite, DifferentialReport, MismatchSample};
