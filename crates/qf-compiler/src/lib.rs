@@ -1,0 +1,19 @@
+//! Portable Policy Compiler: bounded Thompson-NFA regex VM, domain trie, Aho-Corasick prefilter,
+//! override resolution, quota eviction diagnostics, QFIR0001 binary snapshots, and decision evaluator.
+
+pub mod ac_matcher;
+pub mod compiler;
+pub mod domain_trie;
+pub mod evaluator;
+pub mod ir;
+pub mod overrides;
+pub mod regex_vm;
+
+pub use compiler::{compile_lists, compile_parsed_rules, CompileInputList};
+pub use evaluator::{evaluate_cosmetic, evaluate_request, CosmeticEvaluation};
+pub use ir::{
+    CompileDiagnostic, CompileReport, CompiledCosmeticRule, CompiledNetworkRule, CompiledPolicy,
+    DiagnosticSeverity, EvictionReason, QuotaReport,
+};
+pub use overrides::OverrideManager;
+pub use regex_vm::BoundedRegex;

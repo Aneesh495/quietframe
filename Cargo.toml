@@ -4,6 +4,7 @@ members = [
     "crates/qf-core",
     "crates/qf-dialect",
     "crates/qf-lists",
+    "crates/qf-compiler",
 ]
 
 [workspace.package]
