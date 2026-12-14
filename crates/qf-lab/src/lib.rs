@@ -4,6 +4,7 @@
 pub mod a11y_audit;
 pub mod extended_api;
 pub mod fixtures;
+pub mod html_report;
 pub mod profile_runner;
 pub mod replay;
 pub mod server;
