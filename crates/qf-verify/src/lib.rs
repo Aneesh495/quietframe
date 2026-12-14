@@ -4,6 +4,7 @@
 pub mod bench;
 pub mod e2e_ingest;
 pub mod gates;
+pub mod har_audit;
 pub mod matrix_audit;
 pub mod neg_controls;
 pub mod replay_fuzz;
