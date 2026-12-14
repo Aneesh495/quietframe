@@ -10,6 +10,7 @@ pub mod lexer;
 pub mod linter;
 pub mod parser;
 pub mod serializer;
+pub mod url_pattern_ast;
 
 pub use ast::{
     CosmeticRuleAst, CosmeticSelectorKind, FilterLineKind, HostsRuleAst, ListMetadataHeader,
